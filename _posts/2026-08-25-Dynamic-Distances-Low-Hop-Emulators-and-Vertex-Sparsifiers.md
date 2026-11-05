@@ -79,7 +79,7 @@ so as we can see, we are sparsifying the nodes and adding the relevant edges, ba
 
 $$
 \begin{align*}
-&\textbf{procedure } \textsc{Connects}\bigl(G=(V,E,w),\, V'\subseteq V,\, b\in[\lvert V\rvert]\bigr) \\
+&\textbf{procedure } \mathrm{Connects}\bigl(G=(V,E,w),\, V'\subseteq V,\, b\in[\lvert V\rvert]\bigr) \\
 &\quad \textit{Comment: } V',b \text{ satisfy } \forall v\in V:\ \mathrm{Ball}_{G,b}(v)\cap V'\neq\emptyset \\
 &\quad \textbf{Output: } H=(V',E',w'),\ q:V\to V' \\
 &1.\ \textbf{for } v\in V \textbf{ do } q(v)\gets \arg\min_{u\in \mathrm{Ball}_{G,b}(v)\cap V'}\mathrm{dist}_G(u,v) \\
@@ -103,9 +103,9 @@ now we can build low hop emulator using the above algorithm:
 
 $$
 \begin{align*}
-&\textbf{procedure } \textsc{LowHopDimGraph}\bigl(G=(V,E,w),\, k\bigr) \\
+&\textbf{procedure } \mathrm{LowHopDimGraph}\bigl(G=(V,E,w),\, k\bigr) \\
 &\quad \textbf{Output: } G'=(V',E',w') \\
-&1.\ \text{Run } \textsc{PreProc}(G,k),\ \text{let } t \text{ be the value at the end.} \\
+&1.\ \text{Run } \mathrm{PreProc}(G,k),\ \text{let } t \text{ be the value at the end.} \\
 &\quad \text{For all } i\in\lbrace 0,1,\dots,t\rbrace,\ \text{let } H_i=(V_i,E_i,w_i), \\
 &\quad q_i:V_i\to V_{i+1},\ B_i:V_i\to 2^{V_i},\ b_i \text{ be computed by such a procedure.} \\
 &\quad \textit{(see Algorithm 4)} \\
@@ -172,7 +172,7 @@ $$
 the above algorithm is Thorup paper, and the below is the distance oracle that Andoni et al. came up with:
 
 **Lemma (Properties of the preprocessing algorithm).**
-Given a connected weighted graph $$G = (V, E, w)$$ with $$\lvert V\rvert = n$$, $$\lvert E\rvert = m$$, and a parameter $$k \in [0.5, 0.5 \log n]$$, let $$t$$ be the value at the end of $$\textsc{PreProc}(G, k)$$ (Algorithm 4). For $$i > t$$, define $$n_i = m_i = 0$$, $$b_i = b_{i-1}^{1.25}$$, $$V_i = \emptyset$$. We have the following properties:
+Given a connected weighted graph $$G = (V, E, w)$$ with $$\lvert V\rvert = n$$, $$\lvert E\rvert = m$$, and a parameter $$k \in [0.5, 0.5 \log n]$$, let $$t$$ be the value at the end of $$\mathrm{PreProc}(G, k)$$ (Algorithm 4). For $$i > t$$, define $$n_i = m_i = 0$$, $$b_i = b_{i-1}^{1.25}$$, $$V_i = \emptyset$$. We have the following properties:
 
 1. $$t \le \lceil 4\log(k) + 1 \rceil$$, and etc.
 
@@ -180,13 +180,13 @@ Given a connected weighted graph $$G = (V, E, w)$$ with $$\lvert V\rvert = n$$, 
 
 $$
 \begin{align*}
-&\textbf{procedure } \textsc{PreProc}\bigl(G = (V, E, w),\, k\bigr) \\
+&\textbf{procedure } \mathrm{PreProc}\bigl(G = (V, E, w),\, k\bigr) \\
 &1.\ n \gets \lvert V\rvert,\ m \gets \lvert E\rvert \\
 &2.\ t \gets 0,\ H_0 = (V_0, E_0, w_0) \gets G, \\
 &\quad b_0 \gets \max\bigl(\lceil(75 \log n)^2\rceil,\ n^{1/(2k)}\bigr) \\
 &3.\ n_0 \gets \lvert V_0\rvert,\ m_0 \gets \lvert E_0\rvert \\
 &4.\ \textbf{While } n_t \ge b_t \\
-&\quad H_{t+1} = (V_{t+1}, E_{t+1}, w_{t+1}),\ q_t \gets \textsc{Subemulator}(H_t, b_t) \\
+&\quad H_{t+1} = (V_{t+1}, E_{t+1}, w_{t+1}),\ q_t \gets \mathrm{Subemulator}(H_t, b_t) \\
 &\quad \textit{(See Algorithm 3)} \\
 &\quad \forall v \in V_t,\ \text{let } B_t(v) \gets \mathrm{Ball}^\circ_{H_t, b_t}(v) \cup \lbrace q_t(v)\rbrace \\
 &\quad \text{and compute and store } \mathrm{dist}_{H_t}(v, u) \text{ for every } u \in B_t(v) \\
@@ -196,7 +196,7 @@ $$
 &5.\ \text{For } v \in V_t,\ B_t(v) \gets V_t,\ \text{compute } \mathrm{dist}_{H_t}(v, u) \text{ for } u \in V_t, \\
 &\quad \text{and } q_t(v) \gets x \text{ where } x \in V_t \text{ is smallest} \\
 &\textbf{end procedure} \\[1em]
-&\textbf{procedure } \textsc{Query}\bigl(u, v\bigr) \\
+&\textbf{procedure } \mathrm{Query}\bigl(u, v\bigr) \\
 &\quad \textbf{Output: } d \in \mathbb{Z}_{\ge 0} \\
 &1.\ l \gets 0,\ d_0 \gets 0,\ u_0 \gets u,\ v_0 \gets v \\
 &2.\ \textbf{While } v_l \notin B_l(u_l) \text{ and } u_l \notin B_l(v_l) \\
@@ -218,21 +218,21 @@ we should notice that the framework that goranci's team have developed, i kind o
 **Definition (Fully-Dynamic Vertex Sparsifier).**
 Let $$G = (V, E)$$ be a graph, $$T \subseteq V$$ be the set of terminals, and $$\alpha$$ be a non-negative parameter. A data-structure $$D$$ is an $$(\alpha, s)$$-Fully-Dynamic Vertex Sparsifier (abbr. $$(\alpha, s)$$-DVS) of $$G$$ if $$D$$ explicitly maintains an $$(\alpha, s)$$-vertex sparsifier $$H_T$$ of $$G$$ with respect to $$T$$ and supports the following operations:
 
-1. $$\textsc{Preprocess}(G,T)$$: preprocess $$G$$ in time $$t_p$$.
-2. $$\textsc{AddTerminal}(u)$$: let $$T'$$ be $$T \cup \lbrace u\rbrace$$ and update $$H_T$$ to $$H_{T'}$$ in time $$t_a$$ such that i) $$H_{T'}$$ is an $$(\alpha, s)$$-vertex sparsifier of $$G$$ with respect to $$T'$$, and ii) the recourse, number of edge changes from $$H_T$$ to $$H_{T'}$$, is at most $$r_a$$. This operation should return the set of edges inserted and deleted from $$H_T$$.
-3. $$\textsc{Delete}(e)$$: delete $$e$$ from $$G$$ while maintaining $$H_T$$ being an $$(\alpha, s)$$-vertex sparsifier of $$G$$ with respect to $$T$$ in $$t_d$$ time and $$r_d$$ recourse in $$H_T$$.
+1. $$\mathrm{Preprocess}(G,T)$$: preprocess $$G$$ in time $$t_p$$.
+2. $$\mathrm{AddTerminal}(u)$$: let $$T'$$ be $$T \cup \lbrace u\rbrace$$ and update $$H_T$$ to $$H_{T'}$$ in time $$t_a$$ such that i) $$H_{T'}$$ is an $$(\alpha, s)$$-vertex sparsifier of $$G$$ with respect to $$T'$$, and ii) the recourse, number of edge changes from $$H_T$$ to $$H_{T'}$$, is at most $$r_a$$. This operation should return the set of edges inserted and deleted from $$H_T$$.
+3. $$\mathrm{Delete}(e)$$: delete $$e$$ from $$G$$ while maintaining $$H_T$$ being an $$(\alpha, s)$$-vertex sparsifier of $$G$$ with respect to $$T$$ in $$t_d$$ time and $$r_d$$ recourse in $$H_T$$.
 
 Also, such $$H_T$$ have size $$O(\lvert T\rvert s)$$.
 
 Given an $$(\alpha, s)$$-DVS $$D$$ of $$G$$, we can support edge insertion by first adding 2 endpoints to the terminal set and then add the edge directly to the vertex sparsifier $$H_T$$. The correctness comes from the decomposability. To specify the cost, the following corollary is presented to formalize the approach.
 
 **Lemma.**
-Let $$G = (V, E)$$ be a graph and $$D$$ be an $$(\alpha, s)$$-DVS of $$G$$. Let $$t_a, r_a$$ be the time and recourse for $$D$$ to handle the $$\textsc{AddTerminal}$$ operation. $$D$$ also maintains an $$(\alpha, s)$$-vertex sparsifier $$H_T$$ of $$G$$ with respect to $$T$$ subject to the following operation:
+Let $$G = (V, E)$$ be a graph and $$D$$ be an $$(\alpha, s)$$-DVS of $$G$$. Let $$t_a, r_a$$ be the time and recourse for $$D$$ to handle the $$\mathrm{AddTerminal}$$ operation. $$D$$ also maintains an $$(\alpha, s)$$-vertex sparsifier $$H_T$$ of $$G$$ with respect to $$T$$ subject to the following operation:
 
-- $$\textsc{Insert}(e)$$: insert $$e$$ to $$G$$ while maintaining $$H_T$$ being an $$(\alpha, s)$$-vertex sparsifier of $$G$$ with respect to $$T$$ in $$O(t_a)$$ time and $$O(r_a)$$ recourse in $$H_T$$.
+- $$\mathrm{Insert}(e)$$: insert $$e$$ to $$G$$ while maintaining $$H_T$$ being an $$(\alpha, s)$$-vertex sparsifier of $$G$$ with respect to $$T$$ in $$O(t_a)$$ time and $$O(r_a)$$ recourse in $$H_T$$.
 
 **Definition (Efficient DVS).**
-Let $$G = (V, E)$$ be a graph, $$\alpha$$ be a non-negative parameter, and $$s(n), f(n, k), g(n, k), r(n, k) \ge 1$$ be functions where $$n$$ and $$k$$ correspond to the maximum size of the vertex set and the terminal set respectively. We say that $$D$$ is an $$(\alpha, s(k), f(n, k), g(n, k), r(n, k))$$-efficient DVS of $$G$$ if $$D$$ is an $$(\alpha, s(k))$$-DVS of $$G$$ with Preprocessing time $$t_p = O(m \cdot f(n, k))$$, $$\textsc{AddTerminal}$$ time $$t_a = O(g(n, k))$$, and recourse $$r_a = O(r(n, k))$$, and $$\textsc{Delete}$$ time $$t_d = O(g(n, k))$$, and recourse $$r_d = O(r(n, k))$$.
+Let $$G = (V, E)$$ be a graph, $$\alpha$$ be a non-negative parameter, and $$s(n), f(n, k), g(n, k), r(n, k) \ge 1$$ be functions where $$n$$ and $$k$$ correspond to the maximum size of the vertex set and the terminal set respectively. We say that $$D$$ is an $$(\alpha, s(k), f(n, k), g(n, k), r(n, k))$$-efficient DVS of $$G$$ if $$D$$ is an $$(\alpha, s(k))$$-DVS of $$G$$ with Preprocessing time $$t_p = O(m \cdot f(n, k))$$, $$\mathrm{AddTerminal}$$ time $$t_a = O(g(n, k))$$, and recourse $$r_a = O(r(n, k))$$, and $$\mathrm{Delete}$$ time $$t_d = O(g(n, k))$$, and recourse $$r_d = O(r(n, k))$$.
 
 **Theorem.**
 Let $$G = (V, E)$$ be a graph, and for any $$u,v \in V$$, let $$P(u,v, G)$$ be a solution to a minimization problem between $$u$$ and $$v$$ in $$G$$. Let $$s(k), f(n, k), g(n, k), r(n, k), h(n) \ge 1$$ be functions with $$s(k) \le r(n, k)$$, $$\alpha \ge 1$$ be the approximation factor, $$\ell \ge 1$$ be the depth of the data structure, and let $$\mu_0, \mu_1, \dots, \mu_\ell$$ with $$\mu_0 = m$$ be parameters associated with the running time. Assume the following properties are satisfied:
