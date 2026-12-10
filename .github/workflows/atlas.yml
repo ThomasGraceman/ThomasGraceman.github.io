@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Collection mode (build-only publishes without API requests)'
+        description: 'Collection mode (news-only fetches feeds; build-only publishes)'
         type: choice
-        options: [extensive, weekly, literature, backfill, daily, build-only]
+        options: [extensive, weekly, literature, backfill, daily, news-only, build-only]
         default: extensive
       query:
         description: 'Optional topic (arXiv syntax for backfill)'
@@ -55,7 +55,7 @@ jobs:
         working-directory: atlas-theory
         run: python -m unittest discover -s tests -v
       - name: Harvest literature
-        if: github.event_name != 'push' && inputs.mode != 'build-only'
+        if: github.event_name != 'push' && inputs.mode != 'build-only' && inputs.mode != 'news-only'
         working-directory: atlas-theory
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
@@ -71,7 +71,7 @@ jobs:
           if [[ -n "$DAYS" ]]; then args+=(--days "$DAYS"); fi
           python scripts/refresh.py "${args[@]}"
       - name: Report source errors and partial searches
-        if: github.event_name != 'push' && inputs.mode != 'build-only'
+        if: github.event_name != 'push' && inputs.mode != 'build-only' && inputs.mode != 'news-only'
         working-directory: atlas-theory
         run: |
           python - <<'PYREPORT'
@@ -84,6 +84,10 @@ jobs:
                   print(q.get('source'), q.get('query'), q.get('status'),
                         q.get('records'), q.get('error', ''))
           PYREPORT
+      - name: Fetch research news
+        if: github.event_name != 'push' && inputs.mode != 'build-only'
+        working-directory: atlas-theory
+        run: python scripts/news.py
       - name: Back up collected data before committing
         if: github.event_name != 'push' && inputs.mode != 'build-only'
         uses: actions/upload-artifact@v4
@@ -92,6 +96,7 @@ jobs:
           path: |
             atlas-theory/data/archive.json
             atlas-theory/data/status.json
+            atlas-theory/data/news.json
           if-no-files-found: error
           retention-days: 14
       - name: Persist archive (do not stage ignored build output)
@@ -99,7 +104,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- atlas-theory/data/archive.json atlas-theory/data/status.json
+          git add -- atlas-theory/data/archive.json atlas-theory/data/status.json atlas-theory/data/news.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update Theory Atlas research archive'
             git push origin HEAD:master
@@ -118,6 +123,10 @@ jobs:
         run: |
           test -f _site/index.html
           test -f atlas-theory/public/index.html
+          # Jekyll runs in a container and may create root-owned output.
+          sudo chown -R "$(id -u):$(id -g)" _site
+          chmod -R u+rwX _site
+          rm -rf _site/atlas-theory
           mkdir -p _site/atlas-theory
           cp atlas-theory/public/index.html atlas-theory/public/catalog.json _site/atlas-theory/
           test -s _site/atlas-theory/index.html
@@ -137,5 +146,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy academic website and Theory Atlas
+        id: deployment
+        uses: actions/deploy-pages@v4      - name: Deploy academic website and Theory Atlas
         id: deployment
         uses: actions/deploy-pages@v4
