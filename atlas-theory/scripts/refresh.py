@@ -66,14 +66,16 @@ def parse_openalex(x):
  if pdf:links['pdf']=pdf
  authors=[(a.get('author') or {}).get('display_name','') for a in x.get('authorships',[])];refs=['openalex:'+r.split('/')[-1].lower() for r in x.get('referenced_works',[])];source=(loc.get('source') or {}).get('display_name','')
  return classify(make(id='openalex:'+wid.lower(),title=title,authors=authors,year=x.get('publication_year') or 0,date=x.get('publication_date') or '',abstract=abstract,ids=ids,links=links,venue=source,sources=['OpenAlex'],refs=refs,citationCount=x.get('cited_by_count'),repos=repo_links(abstract)))
-def oa_page(q,page):
+def oa_page(q,page,since=None):
  headers={};key=os.environ.get('OPENALEX_API_KEY','');
  if key:headers['Authorization']='Bearer '+key
  fields='id,doi,title,publication_year,publication_date,primary_location,best_oa_location,locations,authorships,referenced_works,cited_by_count,abstract_inverted_index'
- result=jget('https://api.openalex.org/works',{'search':q,'per_page':CFG['literature_page_size'],'page':page+1,'select':fields},headers)
+ params={'search':q,'per_page':CFG['literature_page_size'],'page':page+1,'select':fields}
+ if since:params.update(filter='from_publication_date:'+str(since),sort='publication_date:desc')
+ result=jget('https://api.openalex.org/works',params,headers)
  return [p for x in result.get('results',[]) if (p:=parse_openalex(x))],int(result.get('meta',{}).get('count',0))
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--mode',choices=['daily','backfill','literature'],default='daily');ap.add_argument('--days',type=int,default=None);ap.add_argument('--query',default='');ap.add_argument('--pages',type=int,default=None);ap.add_argument('--start-year',type=int,default=2015);args=ap.parse_args();
+ ap=argparse.ArgumentParser();ap.add_argument('--mode',choices=['daily','backfill','literature','extensive','weekly'],default='daily');ap.add_argument('--days',type=int,default=None);ap.add_argument('--query',default='');ap.add_argument('--pages',type=int,default=None);ap.add_argument('--start-year',type=int,default=2015);ap.add_argument('--budget-minutes',type=int,default=35);args=ap.parse_args();deadline=time.monotonic()+max(1,args.budget_minutes)*60;
  if args.pages is not None and not 1<=args.pages<=20:ap.error('pages must be 1..20')
  if args.days is not None and not 1<=args.days<=365:ap.error('days must be 1..365')
  if not 1991<=args.start_year<=dt.date.today().year:ap.error('start-year out of range')
@@ -81,6 +83,8 @@ def main():
  def process(source,q,fn,first,pages,key,reset=False):
   entry={'source':source,'query':q,'firstPage':first,'pages':0,'records':0,'status':'ok'};run['queries'].append(entry);nextpage=first
   for page in range(first,first+pages):
+   if time.monotonic()>=deadline:
+    entry['status']='partial (time budget)';break
    try:
     rows,total=fn(page);new.extend(rows);entry['pages']+=1;entry['records']+=len(rows);entry['reportedTotal']=total;nextpage=page+1
     if not rows or nextpage*(CFG['arxiv_page_size'] if source=='arXiv' else CFG['literature_page_size'])>=total:entry['status']='complete';nextpage=0;break
@@ -90,8 +94,8 @@ def main():
   if key:state[key]=nextpage if not reset else 0
   print(source,q,entry['status'],entry['records'],flush=True)
   return entry
- if args.mode in ('daily','backfill'):
-  queries=[args.query] if args.query else CFG['arxiv_queries'];start=today-dt.timedelta(days=args.days or CFG['recent_days']);end=today
+ if args.mode in ('daily','weekly','backfill','extensive'):
+  queries=[args.query] if args.query else CFG['arxiv_queries'];start=today-dt.timedelta(days=args.days or (365 if args.mode=='extensive' else CFG['recent_days']));end=today
   if args.mode=='backfill':
    # Fixed 30-day windows progress only after every configured query finishes.
    backfill_key='backfill_date'+(':'+uid('query',args.query) if args.query else '');start=dt.date.fromisoformat(state.get(backfill_key,f'{args.start_year}-01-01'));end=min(start+dt.timedelta(days=29),today)
@@ -101,24 +105,34 @@ def main():
    key=f'arxiv:{start}:{end}:{q}' if args.mode=='backfill' else None
    if key and state.get(key)==-1:
     continue
-   e=process('arXiv',q,lambda p:arxiv_page(q,start,end,p),state.get(key,0),args.pages or CFG['arxiv_pages_per_query'],key);e.update({'from':str(start),'to':str(end)});complete &= e['status']=='complete'
+   e=process('arXiv',q,lambda p:arxiv_page(q,start,end,p),state.get(key,0),args.pages or (5 if args.mode=='extensive' else CFG['arxiv_pages_per_query']),key);e.update({'from':str(start),'to':str(end)});complete &= e['status']=='complete'
    if key and e['status']=='complete':state[key]=-1
   if args.mode=='backfill' and queries and complete:
    state[backfill_key]=str(end+dt.timedelta(days=1))
    for q in queries:state.pop(f'arxiv:{start}:{end}:{q}',None)
- if args.mode in ('daily','literature'):
-  queries=CFG['literature_queries'];index=state.get('topic_index',0);chosen=[args.query] if args.query else [queries[(index+i)%len(queries)] for i in range(CFG['literature_queries_per_run'])];
+ if args.mode in ('daily','weekly','literature','extensive'):
+  queries=CFG['literature_queries'];index=state.get('topic_index',0);batch=len(queries) if args.mode in ('extensive','weekly') else CFG['literature_queries_per_run'];chosen=[args.query] if args.query else [queries[(index+i)%len(queries)] for i in range(batch)];
   for q in chosen:
    for name,enabled,fn in [('DBLP',CFG['dblp_enabled'],dblp_page),('OpenAlex',CFG['openalex_enabled'],oa_page)]:
     if enabled:
-     key=name+':'+q;process(name,q,lambda p:fn(q,p),state.get(key,0),args.pages or 1,key)
-  if not args.query:state['topic_index']=(index+len(chosen))%len(queries)
+     key=name+':'+q
+     if args.mode=='weekly':
+      since=today-dt.timedelta(days=args.days or CFG['recent_days']); year_query=q+' '+str(today.year)
+      if since.year!=today.year and name=='DBLP':
+       process(name,q+' '+str(since.year),lambda p:fn(q+' '+str(since.year),p),0,args.pages or 2,None)
+      process(name,q,lambda p:oa_page(q,p,since) if name=='OpenAlex' else fn(year_query,p),0,args.pages or 2,None)
+     else:process(name,q,lambda p:fn(q,p),state.get(key,0),args.pages or (3 if args.mode=='extensive' else 1),key)
+  if not args.query and args.mode!='extensive':state['topic_index']=(index+len(chosen))%len(queries)
   # Conference-index search rotates separately, with the venue token and year.
-  if args.mode=='daily' and not args.query and CFG['dblp_enabled']:
-   venues=CFG['venues'];i=state.get('venue_index',0)%len(venues);q=f'{venues[i]} {today.year}';key='DBLP:venue:'+q;process('DBLP',q,lambda p:dblp_page(q,p),state.get(key,0),1,key);state['venue_index']=(i+1)%len(venues)
+  if args.mode in ('daily','weekly','extensive') and not args.query and CFG['dblp_enabled']:
+   venues=CFG['venues'];i=state.get('venue_index',0)%len(venues);chosen_venues=venues if args.mode in ('weekly','extensive') else [venues[i]]
+   for venue in chosen_venues:
+    for year in ([today.year-1,today.year] if args.mode=='extensive' else sorted({today.year,(today-dt.timedelta(days=args.days or CFG['recent_days'])).year}) if args.mode=='weekly' else [today.year]):
+     q=f'{venue} {year}';key='DBLP:venue:'+q if args.mode!='weekly' else None;process('DBLP',q,lambda p:dblp_page(q,p),state.get(key,0),min(args.pages or 2,3) if args.mode=='extensive' else 1,key)
+   state['venue_index']=(i+1)%len(venues)
  # Expand actual bibliographic references for the most recently discovered works.
  # Only use a configured key for this extra request; do not infer technical dependence.
- if args.mode in ('daily','literature') and os.environ.get('OPENALEX_API_KEY') and CFG['openalex_enabled']:
+ if args.mode in ('daily','weekly','literature','extensive') and os.environ.get('OPENALEX_API_KEY') and CFG['openalex_enabled'] and time.monotonic()<deadline:
   known={i for p in archive+new for i in identities(p)};missing=list(dict.fromkeys(r for p in new for r in p.get('refs',[]) if r not in known and re.fullmatch(r'openalex:w[0-9]+',r)))[:35]
   if missing:
    entry={'source':'OpenAlex','query':'Referenced-work expansion','firstPage':0,'pages':0,'records':0,'status':'ok'};run['queries'].append(entry)
@@ -131,6 +145,6 @@ def main():
  if len(merged)>CFG['max_records']:
   run['warning']='Catalogue cap reached; older stored records preserved. Raise max_records for further ingestion.';merged=combine(archive+new)[:max(len(archive),CFG['max_records'])]
  run.update({'after':len(merged),'newRecords':max(0,len(merged)-len(archive))});status['runs']=[run]+status.get('runs',[])[:29];status['lastAttempt']=run['at'];
- if any(q['status']!='error' for q in run['queries']):status['lastSuccessfulSource']=run['at']
+ if any(q['pages']>0 for q in run['queries']):status['lastSuccessfulSource']=run['at']
  write(ROOT/'data/archive.json',merged);write(ROOT/'data/status.json',status);print('Catalogue size:',len(merged))
 if __name__=='__main__':main()

@@ -2,7 +2,9 @@ name: Update and publish Theory Atlas
 on:
   push:
     branches: [master]
-    paths-ignore: ['README.md']
+    paths:
+      - 'atlas-theory/**'
+      - '.github/workflows/atlas.yml'
   schedule:
     - cron: '17 8 * * 1'
       timezone: Europe/Berlin
@@ -31,11 +33,12 @@ on:
         default: '2015'
 permissions:
   contents: write
-  pages: write
-  id-token: write
 concurrency:
   group: theory-atlas-pages
   cancel-in-progress: false
+defaults:
+  run:
+    working-directory: atlas-theory
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -64,29 +67,15 @@ jobs:
           if [[ -n "$PAGES" ]]; then args+=(--pages "$PAGES"); fi
           if [[ -n "$DAYS" ]]; then args+=(--days "$DAYS"); fi
           python scripts/refresh.py "${args[@]}"
-      - name: Persist archive
-        if: github.event_name != 'push' && inputs.mode != 'build-only'
+      - name: Build static site
+        run: python scripts/build.py
+      - name: Persist archive and site
+        if: github.event_name != 'push'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/archive.json data/status.json
+          git add data/archive.json data/status.json catalog.json index.html public
           if ! git diff --cached --quiet; then
             git commit -m 'Update research catalogue'
             git push origin HEAD:master
           fi
-      - name: Build static site
-        run: python scripts/build.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
