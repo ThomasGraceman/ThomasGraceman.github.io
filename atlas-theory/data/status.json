@@ -1,0 +1,1178 @@
+{
+  "runs": [
+    {
+      "at": "2026-12-10T17:18:24+00:00",
+      "mode": "extensive",
+      "queries": [
+        {
+          "source": "arXiv",
+          "query": "cat:cs.DS",
+          "firstPage": 0,
+          "pages": 20,
+          "records": 2000,
+          "status": "partial (page cap)",
+          "reportedTotal": 4127,
+          "from": "2025-12-10",
+          "to": "2026-12-10"
+        },
+        {
+          "source": "arXiv",
+          "query": "cat:cs.CC",
+          "firstPage": 0,
+          "pages": 20,
+          "records": 1993,
+          "status": "complete",
+          "reportedTotal": 1993,
+          "from": "2025-12-10",
+          "to": "2026-12-10"
+        },
+        {
+          "source": "arXiv",
+          "query": "cat:cs.DM",
+          "firstPage": 0,
+          "pages": 17,
+          "records": 1671,
+          "status": "complete",
+          "reportedTotal": 1671,
+          "from": "2025-12-10",
+          "to": "2026-12-10"
+        },
+        {
+          "source": "arXiv",
+          "query": "cat:cs.CG",
+          "firstPage": 0,
+          "pages": 10,
+          "records": 993,
+          "status": "complete",
+          "reportedTotal": 993,
+          "from": "2025-12-10",
+          "to": "2026-12-10"
+        },
+        {
+          "source": "arXiv",
+          "query": "cat:math.CO",
+          "firstPage": 0,
+          "pages": 20,
+          "records": 2000,
+          "status": "partial (page cap)",
+          "reportedTotal": 11580,
+          "from": "2025-12-10",
+          "to": "2026-12-10"
+        },
+        {
+          "source": "arXiv",
+          "query": "cat:math.OC AND (abs:algorithm OR abs:complexity)",
+          "firstPage": 0,
+          "pages": 20,
+          "records": 2000,
+          "status": "partial (page cap)",
+          "reportedTotal": 3546,
+          "from": "2025-12-10",
+          "to": "2026-12-10"
+        },
+        {
+          "source": "arXiv",
+          "query": "cat:cs.LO AND (abs:proof OR abs:complexity)",
+          "firstPage": 0,
+          "pages": 12,
+          "records": 1134,
+          "status": "complete",
+          "reportedTotal": 1134,
+          "from": "2025-12-10",
+          "to": "2026-12-10"
+        },
+        {
+          "source": "arXiv",
+          "query": "(cat:cs.AI OR cat:cs.LG) AND (abs:\"theorem proving\" OR abs:\"algorithm discovery\" OR abs:\"formal mathematics\")",
+          "firstPage": 0,
+          "pages": 3,
+          "records": 219,
+          "status": "complete",
+          "reportedTotal": 219,
+          "from": "2025-12-10",
+          "to": "2026-12-10"
+        },
+        {
+          "source": "arXiv",
+          "query": "(cat:cs.DC OR cat:cs.IT) AND (abs:\"graph algorithm\" OR abs:\"lower bound\")",
+          "firstPage": 0,
+          "pages": 9,
+          "records": 813,
+          "status": "complete",
+          "reportedTotal": 813,
+          "from": "2025-12-10",
+          "to": "2026-12-10"
+        },
+        {
+          "source": "DBLP",
+          "query": "dynamic graph algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "dynamic graph algorithms",
+          "firstPage": 0,
+          "pages": 20,
+          "records": 800,
+          "status": "partial (page cap)",
+          "reportedTotal": 1410792
+        },
+        {
+          "source": "DBLP",
+          "query": "minimum cost flow",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "minimum cost flow",
+          "firstPage": 0,
+          "pages": 20,
+          "records": 800,
+          "status": "partial (page cap)",
+          "reportedTotal": 2184003
+        },
+        {
+          "source": "DBLP",
+          "query": "shortest paths",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "shortest paths",
+          "firstPage": 0,
+          "pages": 20,
+          "records": 800,
+          "status": "partial (page cap)",
+          "reportedTotal": 579890
+        },
+        {
+          "source": "DBLP",
+          "query": "graph spanners hopsets",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "graph spanners hopsets",
+          "firstPage": 0,
+          "pages": 6,
+          "records": 217,
+          "status": "complete",
+          "reportedTotal": 217
+        },
+        {
+          "source": "DBLP",
+          "query": "vertex sparsifiers",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "vertex sparsifiers",
+          "firstPage": 0,
+          "pages": 20,
+          "records": 800,
+          "status": "partial (page cap)",
+          "reportedTotal": 1409
+        },
+        {
+          "source": "DBLP",
+          "query": "spectral sparsification",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "spectral sparsification",
+          "firstPage": 0,
+          "pages": 12,
+          "records": 480,
+          "status": "error",
+          "reportedTotal": 8818,
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "approximation algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "approximation algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "fine grained complexity",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "fine grained complexity",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "parameterized complexity",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "parameterized complexity",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "matrix multiplication algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "matrix multiplication algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "computational geometry",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "computational geometry",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "streaming algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "streaming algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "randomized algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "randomized algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "online algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "online algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "distributed graph algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "distributed graph algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "communication complexity",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "communication complexity",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "circuit complexity",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "circuit complexity",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "combinatorial optimization",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "combinatorial optimization",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "submodular optimization",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "submodular optimization",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "algorithmic game theory",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "algorithmic game theory",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "quantum algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "quantum algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "proof complexity",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "proof complexity",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "formal theorem proving Lean",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "formal theorem proving Lean",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "AI algorithm discovery",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "AI algorithm discovery",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "derandomization",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "derandomization",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "data structures",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "data structures",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "matching algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "matching algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "linear programming algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "OpenAlex",
+          "query": "linear programming algorithms",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "Rate limited; retry later"
+        },
+        {
+          "source": "DBLP",
+          "query": "SODA 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "SODA 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "STOC 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "STOC 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "FOCS 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "FOCS 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ESA 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ESA 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ICALP 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ICALP 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ITCS 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ITCS 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "APPROX 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "APPROX 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "RANDOM 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "RANDOM 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "SoCG 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "SoCG 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "PODS 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "PODS 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "STACS 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "STACS 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "MFCS 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "MFCS 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "CCC 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "CCC 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "SPAA 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "SPAA 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "DISC 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "DISC 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "PODC 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "PODC 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ISAAC 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ISAAC 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "WADS 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "WADS 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ALENEX 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ALENEX 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "LIPIcs 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "LIPIcs 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "NeurIPS 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "NeurIPS 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ICLR 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ICLR 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ICML 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ICML 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ITP 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "ITP 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "CPP 2025",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        },
+        {
+          "source": "DBLP",
+          "query": "CPP 2026",
+          "firstPage": 0,
+          "pages": 0,
+          "records": 0,
+          "status": "error",
+          "error": "JSONDecodeError"
+        }
+      ],
+      "before": 0,
+      "after": 14984,
+      "newRecords": 14984
+    }
+  ],
+  "cursors": {
+    "DBLP:dynamic graph algorithms": 0,
+    "OpenAlex:dynamic graph algorithms": 20,
+    "DBLP:minimum cost flow": 0,
+    "OpenAlex:minimum cost flow": 20,
+    "DBLP:shortest paths": 0,
+    "OpenAlex:shortest paths": 20,
+    "DBLP:graph spanners hopsets": 0,
+    "OpenAlex:graph spanners hopsets": 0,
+    "DBLP:vertex sparsifiers": 0,
+    "OpenAlex:vertex sparsifiers": 20,
+    "DBLP:spectral sparsification": 0,
+    "OpenAlex:spectral sparsification": 12,
+    "DBLP:approximation algorithms": 0,
+    "OpenAlex:approximation algorithms": 0,
+    "DBLP:fine grained complexity": 0,
+    "OpenAlex:fine grained complexity": 0,
+    "DBLP:parameterized complexity": 0,
+    "OpenAlex:parameterized complexity": 0,
+    "DBLP:matrix multiplication algorithms": 0,
+    "OpenAlex:matrix multiplication algorithms": 0,
+    "DBLP:computational geometry": 0,
+    "OpenAlex:computational geometry": 0,
+    "DBLP:streaming algorithms": 0,
+    "OpenAlex:streaming algorithms": 0,
+    "DBLP:randomized algorithms": 0,
+    "OpenAlex:randomized algorithms": 0,
+    "DBLP:online algorithms": 0,
+    "OpenAlex:online algorithms": 0,
+    "DBLP:distributed graph algorithms": 0,
+    "OpenAlex:distributed graph algorithms": 0,
+    "DBLP:communication complexity": 0,
+    "OpenAlex:communication complexity": 0,
+    "DBLP:circuit complexity": 0,
+    "OpenAlex:circuit complexity": 0,
+    "DBLP:combinatorial optimization": 0,
+    "OpenAlex:combinatorial optimization": 0,
+    "DBLP:submodular optimization": 0,
+    "OpenAlex:submodular optimization": 0,
+    "DBLP:algorithmic game theory": 0,
+    "OpenAlex:algorithmic game theory": 0,
+    "DBLP:quantum algorithms": 0,
+    "OpenAlex:quantum algorithms": 0,
+    "DBLP:proof complexity": 0,
+    "OpenAlex:proof complexity": 0,
+    "DBLP:formal theorem proving Lean": 0,
+    "OpenAlex:formal theorem proving Lean": 0,
+    "DBLP:AI algorithm discovery": 0,
+    "OpenAlex:AI algorithm discovery": 0,
+    "DBLP:derandomization": 0,
+    "OpenAlex:derandomization": 0,
+    "DBLP:data structures": 0,
+    "OpenAlex:data structures": 0,
+    "DBLP:matching algorithms": 0,
+    "OpenAlex:matching algorithms": 0,
+    "DBLP:linear programming algorithms": 0,
+    "OpenAlex:linear programming algorithms": 0,
+    "DBLP:venue:SODA 2025": 0,
+    "DBLP:venue:SODA 2026": 0,
+    "DBLP:venue:STOC 2025": 0,
+    "DBLP:venue:STOC 2026": 0,
+    "DBLP:venue:FOCS 2025": 0,
+    "DBLP:venue:FOCS 2026": 0,
+    "DBLP:venue:ESA 2025": 0,
+    "DBLP:venue:ESA 2026": 0,
+    "DBLP:venue:ICALP 2025": 0,
+    "DBLP:venue:ICALP 2026": 0,
+    "DBLP:venue:ITCS 2025": 0,
+    "DBLP:venue:ITCS 2026": 0,
+    "DBLP:venue:APPROX 2025": 0,
+    "DBLP:venue:APPROX 2026": 0,
+    "DBLP:venue:RANDOM 2025": 0,
+    "DBLP:venue:RANDOM 2026": 0,
+    "DBLP:venue:SoCG 2025": 0,
+    "DBLP:venue:SoCG 2026": 0,
+    "DBLP:venue:PODS 2025": 0,
+    "DBLP:venue:PODS 2026": 0,
+    "DBLP:venue:STACS 2025": 0,
+    "DBLP:venue:STACS 2026": 0,
+    "DBLP:venue:MFCS 2025": 0,
+    "DBLP:venue:MFCS 2026": 0,
+    "DBLP:venue:CCC 2025": 0,
+    "DBLP:venue:CCC 2026": 0,
+    "DBLP:venue:SPAA 2025": 0,
+    "DBLP:venue:SPAA 2026": 0,
+    "DBLP:venue:DISC 2025": 0,
+    "DBLP:venue:DISC 2026": 0,
+    "DBLP:venue:PODC 2025": 0,
+    "DBLP:venue:PODC 2026": 0,
+    "DBLP:venue:ISAAC 2025": 0,
+    "DBLP:venue:ISAAC 2026": 0,
+    "DBLP:venue:WADS 2025": 0,
+    "DBLP:venue:WADS 2026": 0,
+    "DBLP:venue:ALENEX 2025": 0,
+    "DBLP:venue:ALENEX 2026": 0,
+    "DBLP:venue:LIPIcs 2025": 0,
+    "DBLP:venue:LIPIcs 2026": 0,
+    "DBLP:venue:NeurIPS 2025": 0,
+    "DBLP:venue:NeurIPS 2026": 0,
+    "DBLP:venue:ICLR 2025": 0,
+    "DBLP:venue:ICLR 2026": 0,
+    "DBLP:venue:ICML 2025": 0,
+    "DBLP:venue:ICML 2026": 0,
+    "DBLP:venue:ITP 2025": 0,
+    "DBLP:venue:ITP 2026": 0,
+    "DBLP:venue:CPP 2025": 0,
+    "DBLP:venue:CPP 2026": 0,
+    "venue_index": 1
+  },
+  "lastAttempt": "2026-12-10T17:18:24+00:00",
+  "lastSuccessfulSource": "2026-12-10T17:18:24+00:00"
+}

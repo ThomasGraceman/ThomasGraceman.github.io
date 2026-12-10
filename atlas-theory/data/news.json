@@ -1,0 +1,1143 @@
+{
+  "items": [
+    {
+      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "source": "Google DeepMind",
+      "kind": "Lab announcement",
+      "date": "2026-12-10T13:59:25+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Cryptography Primer",
+      "url": "https://blog.computationalcomplexity.org/2026/12/cryptography-primer.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-12-09T15:04:05+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Matching Upper and Lower Bounds on Discrete Envy-Free Cake Cutting!",
+      "url": "https://blog.computationalcomplexity.org/2026/12/matching-upper-and-lower-bounds-on.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-12-06T19:40:06+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-12-05T09:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Uneasy Lies the Head that Wears the Crown",
+      "url": "https://blog.computationalcomplexity.org/2026/12/uneasy-lies-head-that-wears-crown.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-12-03T15:09:55+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "The demand for frontier intelligence",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-12-02T20:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "With a Counterexample, Mathematicians Show That It’s an Unfair World",
+      "url": "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/",
+      "source": "Quanta · Computer science",
+      "kind": "Journalism",
+      "date": "2026-12-02T14:55:39+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-12-02T08:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Reflections on the lower bound on Matrix Mult",
+      "url": "https://blog.computationalcomplexity.org/2026/11/reflections-on-lower-bound-on-matrix.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-11-29T22:50:59+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "VP ≠ VNP",
+      "url": "https://blog.computationalcomplexity.org/2026/11/vp-vnp.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-11-24T18:28:49+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-11-24T13:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Clay helps sales teams win with Codex and ChatGPT",
+      "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-11-24T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Finding faster quantum algorithms with agents and formal verification",
+      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+      "source": "Google DeepMind",
+      "kind": "Lab announcement",
+      "date": "2026-11-23T16:59:40+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Why read proofs anymore?",
+      "url": "https://blog.computationalcomplexity.org/2026/11/why-read-proofs-anymore.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-11-23T13:38:59+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Network Researchers Nail Down Theory of ‘Perfect Resilience’",
+      "url": "https://www.quantamagazine.org/network-researchers-nail-down-theory-of-perfect-resilience-20261120/",
+      "source": "Quanta · Computer science",
+      "kind": "Journalism",
+      "date": "2026-11-20T14:50:41+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "How Will We Judge?",
+      "url": "https://blog.computationalcomplexity.org/2026/11/how-will-we-judge.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-11-19T15:15:02+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "A step toward defining the Standard Model on a lattice",
+      "url": "https://openai.com/index/step-toward-defining-the-standard-model",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-11-15T22:00:01+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Our new blog for science",
+      "url": "https://openai.com/index/our-new-blog-for-science",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-11-15T22:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "A More Impressive Use of AI than Proving the Unique Game Conjecture",
+      "url": "https://blog.computationalcomplexity.org/2026/11/a-more-impressive-use-of-ai-then.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-11-15T06:02:25+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Fall Jobs Post 2026",
+      "url": "https://blog.computationalcomplexity.org/2026/11/fall-jobs-post-2026.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-11-11T16:38:02+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "AlphaGenome 2: Deciphering how cells read DNA to better understand disease",
+      "url": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+      "source": "Google DeepMind",
+      "kind": "Lab announcement",
+      "date": "2026-11-11T15:00:15+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing AlphaProof Code: a breakthrough in verifying complex software at depth",
+      "url": "https://deepmind.google/blog/introducing-alphaproof-code/",
+      "source": "Google DeepMind",
+      "kind": "Lab announcement",
+      "date": "2026-11-10T12:02:28+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Demaine-Gasarch-Hajiaghayi have written a book that is a sequel to Garey and Johnson",
+      "url": "https://blog.computationalcomplexity.org/2026/11/demaine-gasarch-hajiaghayi-have-written.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-11-09T01:31:45+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Flipsnack grows product signups with conversion optimization",
+      "url": "https://openai.com/ads/customers/flipsnack",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-11-05T00:45:15+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Another Step Towards Optiland",
+      "url": "https://blog.computationalcomplexity.org/2026/11/another-step-towards-optiland.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-11-04T16:45:09+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "New Research Tests Whether AI Models Know Their Own Thoughts",
+      "url": "https://www.quantamagazine.org/new-research-tests-whether-ai-models-know-their-own-thoughts-20261104/",
+      "source": "Quanta · Computer science",
+      "kind": "Journalism",
+      "date": "2026-11-04T15:32:52+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "DevRev delivers autonomous self-service with GPT-6.1 Sol",
+      "url": "https://openai.com/index/devrev-enterprise-self-service",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-11-04T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "3SUM and APSP and ETH, Oh My!",
+      "url": "https://blog.computationalcomplexity.org/2026/11/3sum-and-apsp-and-eth-oh-my.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-11-01T20:23:06+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "The Exponential Time Refutation",
+      "url": "https://blog.computationalcomplexity.org/2026/10/the-exponential-time-refutation.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-10-28T19:15:04+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Working with academic communities to build scientific understanding",
+      "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-10-26T14:30:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "When is it plausible that a result is optimal?",
+      "url": "https://blog.computationalcomplexity.org/2026/10/when-is-it-plausible-that-result-is.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-10-25T20:30:49+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Reading Messy Proofs",
+      "url": "https://blog.computationalcomplexity.org/2026/10/reading-messy-proofs.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-10-21T18:32:02+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "AI, Math, the document-drop. Non-Tech Thoughts",
+      "url": "https://blog.computationalcomplexity.org/2026/10/ai-math-document-drop-non-tech-thoughts.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-10-18T20:50:42+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "He Wants AI Benchmarking To Be a Science, Not a Dark Art",
+      "url": "https://www.quantamagazine.org/he-wants-ai-benchmarking-to-be-a-science-not-a-dark-art-20261016/",
+      "source": "Quanta · Computer science",
+      "kind": "Journalism",
+      "date": "2026-10-16T13:25:08+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Complexity and Lean",
+      "url": "https://blog.computationalcomplexity.org/2026/10/complexity-and-lean.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-10-15T15:21:35+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Is ‘Attention’ the Essence of Intelligence?",
+      "url": "https://www.quantamagazine.org/is-attention-the-essence-of-intelligence-20261012/",
+      "source": "Quanta · Computer science",
+      "kind": "Journalism",
+      "date": "2026-10-12T14:20:30+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Conjectures that I thought would not be proved  in my lifetime....were",
+      "url": "https://blog.computationalcomplexity.org/2026/10/conjecture-that-i-thought-would-not-be.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-10-11T16:48:42+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Open No More",
+      "url": "https://blog.computationalcomplexity.org/2026/10/open-no-more.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-10-07T15:42:22+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Sharing AI progress in mathematics",
+      "url": "https://openai.com/index/sharing-ai-progress-in-mathematics",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-10-06T12:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "How many humans does it take to make tech seem human? Do you want to be one of them?",
+      "url": "https://blog.computationalcomplexity.org/2026/10/how-many-humans-does-it-take-to-make.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-10-04T20:14:32+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "A model guide for the GPT-6 family",
+      "url": "https://openai.com/index/practical-guide-building-gpt-6",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-10-02T16:15:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Does Programming Help You Understand Complexity?",
+      "url": "https://blog.computationalcomplexity.org/2026/09/does-programming-help-you-understand.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-09-30T15:52:36+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing SynthID Bio",
+      "url": "https://deepmind.google/blog/introducing-synthid-bio/",
+      "source": "Google DeepMind",
+      "kind": "Lab announcement",
+      "date": "2026-09-30T15:03:07+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Disrupting a coordinated model-distillation campaign",
+      "url": "https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-09-30T10:30:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "What is the point of AI-disclosure?",
+      "url": "https://blog.computationalcomplexity.org/2026/09/what-is-points-of-ai-disclosure.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-09-28T03:34:50+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "The New STOC Rules for the AI Era",
+      "url": "https://blog.computationalcomplexity.org/2026/09/the-new-stoc-rules-for-ai-era.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-09-23T15:18:39+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Advisory Group on Mathematics and Artificial Intelligence",
+      "url": "https://openai.com/index/advisory-group-on-mathematics-and-ai",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-09-21T12:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "I don't care about majors, minors, or honors programs. Do you?",
+      "url": "https://blog.computationalcomplexity.org/2026/09/i-dont-care-about-majors-minors-or.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-09-20T19:13:11+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "AI and Manufacturing Redux",
+      "url": "https://blog.computationalcomplexity.org/2026/09/ai-and-manufacturing-redux.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-09-17T14:54:56+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "GPT-6 Astra: The next generation in intelligence for work",
+      "url": "https://openai.com/index/gpt-6-astra-next-generation-work",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-09-09T11:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "AlphaGenome Atlas: A predictive map of every possible DNA letter change in the human genome",
+      "url": "https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/",
+      "source": "Google DeepMind",
+      "kind": "Lab announcement",
+      "date": "2026-09-08T14:00:15+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "On the Navier–Stokes Millennium Prize Problem",
+      "url": "https://openai.com/index/navier-stokes-solution",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-09-08T10:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Research acceleration: The view inside OpenAI",
+      "url": "https://openai.com/index/research-acceleration-view-inside-openai",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-09-06T08:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Ten advances in mathematics and theoretical computer science",
+      "url": "https://openai.com/index/ten-advances-in-mathematics",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-08-01T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "How enabling two settings tripled our scores on the ARC-AGI-3 benchmark",
+      "url": "https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-07-29T15:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Accelerating scientific discovery with ChatGPT for Academic Researchers",
+      "url": "https://openai.com/index/chatgpt-for-academic-researchers",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-07-29T10:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Accelerating the frontiers of scientific discovery: Google’s $40M commitment to the Genesis Mission",
+      "url": "https://deepmind.google/blog/accelerating-the-frontiers-of-scientific-discovery-googles-40m-commitment-to-the-genesis-mission/",
+      "source": "Google DeepMind",
+      "kind": "Lab announcement",
+      "date": "2026-07-22T13:38:54+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Australian Payments Plus moves faster with ChatGPT and Codex",
+      "url": "https://openai.com/index/australian-payments-plus",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-07-07T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Improving health intelligence in ChatGPT",
+      "url": "https://openai.com/index/improving-health-intelligence-in-chatgpt",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-06-18T11:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Using AI to help physicians diagnose rare genetic diseases affecting children",
+      "url": "https://openai.com/index/diagnose-rare-childhood-diseases",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-06-18T08:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing new capabilities to GPT-Rosalind",
+      "url": "https://openai.com/index/introducing-new-capabilities-to-gpt-rosalind",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-06-03T13:15:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "An OpenAI model has disproved a central conjecture in discrete geometry",
+      "url": "https://openai.com/index/model-disproves-discrete-geometry-conjecture",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-05-20T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "AlphaEvolve: How our Gemini-powered coding agent is scaling impact across fields",
+      "url": "https://deepmind.google/blog/alphaevolve-impact/",
+      "source": "Google DeepMind",
+      "kind": "Lab announcement",
+      "date": "2026-05-06T10:43:49+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing ChatGPT Images 2.0",
+      "url": "https://openai.com/index/introducing-chatgpt-images-2-0",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-04-21T12:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing GPT-Rosalind for life sciences research",
+      "url": "https://openai.com/index/introducing-gpt-rosalind",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-04-16T01:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Gemini Robotics-ER 1.6: Powering real-world robotics tasks through enhanced embodied reasoning",
+      "url": "https://deepmind.google/blog/gemini-robotics-er-1-6/",
+      "source": "Google DeepMind",
+      "kind": "Lab announcement",
+      "date": "2026-04-13T15:52:13+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Gemma 4: Byte for byte, the most capable open models",
+      "url": "https://deepmind.google/blog/gemma-4-byte-for-byte-the-most-capable-open-models/",
+      "source": "Google DeepMind",
+      "kind": "Lab announcement",
+      "date": "2026-04-02T16:00:49+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing GPT-5.4 mini and nano",
+      "url": "https://openai.com/index/introducing-gpt-5-4-mini-and-nano",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-03-17T10:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Why Codex Security Doesn’t Include a SAST Report",
+      "url": "https://openai.com/index/why-codex-security-doesnt-include-sast",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-03-16T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "From games to biology and beyond: 10 years of AlphaGo’s impact",
+      "url": "https://deepmind.google/blog/10-years-of-alphago/",
+      "source": "Google DeepMind",
+      "kind": "Lab announcement",
+      "date": "2026-03-09T13:52:36+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "How Descript engineers multilingual video dubbing at scale",
+      "url": "https://openai.com/index/descript",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-03-06T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Reasoning models struggle to control their chains of thought, and that’s good",
+      "url": "https://openai.com/index/reasoning-models-chain-of-thought-controllability",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-03-05T10:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Our First Proof submissions",
+      "url": "https://openai.com/index/first-proof-submissions",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-02-20T14:30:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "GPT-5.3-Codex System Card",
+      "url": "https://openai.com/index/gpt-5-3-codex-system-card",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-02-05T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing GPT-5.3-Codex",
+      "url": "https://openai.com/index/introducing-gpt-5-3-codex",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-02-05T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Zenken boosts a lean sales team with ChatGPT Enterprise",
+      "url": "https://openai.com/index/zenken",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-01-13T16:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Datadog uses Codex for system-level code review",
+      "url": "https://openai.com/index/datadog",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-01-09T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Netomi’s lessons for scaling agentic systems into the enterprise",
+      "url": "https://openai.com/index/netomi",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-01-08T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Evaluating chain-of-thought monitorability",
+      "url": "https://openai.com/index/evaluating-chain-of-thought-monitorability",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-12-18T12:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Deepening our collaboration with the U.S. Department of Energy",
+      "url": "https://openai.com/index/us-department-of-energy-collaboration",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-12-18T11:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing GPT-5.2-Codex",
+      "url": "https://openai.com/index/introducing-gpt-5-2-codex",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-12-18T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Evaluating AI’s ability to perform scientific research tasks",
+      "url": "https://openai.com/index/frontierscience",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-12-16T09:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Advancing science and math with GPT-5.2",
+      "url": "https://openai.com/index/gpt-5-2-for-science-and-math",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-12-11T10:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing GPT-5.2",
+      "url": "https://openai.com/index/introducing-gpt-5-2",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-12-11T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "GPT-5 and the future of mathematical discovery",
+      "url": "https://openai.com/index/gpt-5-mathematical-discovery",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-11-24T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Early experiments in accelerating science with GPT-5",
+      "url": "https://openai.com/index/accelerating-science-gpt-5",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-11-20T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Building more with GPT-5.1-Codex-Max",
+      "url": "https://openai.com/index/gpt-5-1-codex-max",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-11-19T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing GPT-5.1 for developers",
+      "url": "https://openai.com/index/gpt-5-1-for-developers",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-11-13T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing IndQA",
+      "url": "https://openai.com/index/introducing-indqa",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-11-03T22:30:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing gpt-oss-safeguard",
+      "url": "https://openai.com/index/introducing-gpt-oss-safeguard",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-10-29T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "gpt-oss-safeguard technical report",
+      "url": "https://openai.com/index/gpt-oss-safeguard-technical-report",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-10-29T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Consensus accelerates research with GPT-5 and Responses API",
+      "url": "https://openai.com/index/consensus",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-10-23T09:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Argentina’s AI opportunity",
+      "url": "https://openai.com/global-affairs/argentinas-ai-opportunity",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-10-14T06:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Addendum to GPT-5 system card: GPT-5-Codex",
+      "url": "https://openai.com/index/gpt-5-system-card-addendum-gpt-5-codex",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-09-15T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Building more helpful ChatGPT experiences for everyone",
+      "url": "https://openai.com/index/building-more-helpful-chatgpt-experiences-for-everyone",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-09-02T04:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing GPT-5 for developers",
+      "url": "https://openai.com/index/introducing-gpt-5-for-developers",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-08-07T10:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing gpt-oss",
+      "url": "https://openai.com/index/introducing-gpt-oss",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-08-05T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "gpt-oss-120b & gpt-oss-20b Model Card",
+      "url": "https://openai.com/index/gpt-oss-model-card",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-08-05T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "OpenAI o3 and o4-mini System Card",
+      "url": "https://openai.com/index/o3-o4-mini-system-card",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-04-16T10:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Detecting misbehavior in frontier reasoning models",
+      "url": "https://openai.com/index/chain-of-thought-monitoring",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-03-10T10:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Building an autonomous financial analyst with o1 and o3-mini",
+      "url": "https://openai.com/index/endex",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-02-27T09:30:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Introducing deep research",
+      "url": "https://openai.com/index/introducing-deep-research",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-02-02T16:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Strengthening America’s AI leadership with the U.S. National Laboratories",
+      "url": "https://openai.com/index/strengthening-americas-ai-leadership-with-the-us-national-laboratories",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2025-01-30T10:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Deliberative alignment: reasoning enables safer language models",
+      "url": "https://openai.com/index/deliberative-alignment",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2024-12-20T10:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Solving complex problems with OpenAI o1 models",
+      "url": "https://openai.com/business/solving-complex-problems-with-openai-o1-models",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2024-10-17T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "OpenAI o1-mini",
+      "url": "https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2024-09-12T10:01:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Economics and reasoning with OpenAI o1",
+      "url": "https://openai.com/index/o1-economics",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2024-09-12T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Using GPT-4o reasoning to transform cancer care",
+      "url": "https://openai.com/index/color-health",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2024-06-17T04:15:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Creating an AI-powered Magic Studio",
+      "url": "https://openai.com/index/canva",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2024-05-16T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Improving mathematical reasoning with process supervision",
+      "url": "https://openai.com/index/improving-mathematical-reasoning-with-process-supervision",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2023-05-31T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Scaling laws for reward model overoptimization",
+      "url": "https://openai.com/index/scaling-laws-for-reward-model-overoptimization",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2022-10-19T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Solving (some) formal math olympiad problems",
+      "url": "https://openai.com/index/formal-math",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2022-02-02T08:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Generative language modeling for automated theorem proving",
+      "url": "https://openai.com/index/generative-language-modeling-for-automated-theorem-proving",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2020-09-07T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "AI and efficiency",
+      "url": "https://openai.com/index/ai-and-efficiency",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2020-05-05T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Emergent tool use from multi-agent interaction",
+      "url": "https://openai.com/index/emergent-tool-use",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2019-09-17T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Generative modeling with sparse transformers",
+      "url": "https://openai.com/index/sparse-transformer",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2019-04-23T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "OpenAI Five defeats Dota 2 world champions",
+      "url": "https://openai.com/index/openai-five-defeats-dota-2-world-champions",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2019-04-15T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "AI safety needs social scientists",
+      "url": "https://openai.com/index/ai-safety-needs-social-scientists",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2019-02-19T08:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Better language models and their implications",
+      "url": "https://openai.com/index/better-language-models",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2019-02-14T08:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Computational limitations in robust classification and win-win results",
+      "url": "https://openai.com/index/computational-limitations-in-robust-classification-and-win-win-results",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2019-02-04T08:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Quantifying generalization in reinforcement learning",
+      "url": "https://openai.com/index/quantifying-generalization-in-reinforcement-learning",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2018-12-06T08:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Learning complex goals with iterated amplification",
+      "url": "https://openai.com/index/learning-complex-goals-with-iterated-amplification",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2018-10-22T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Variational option discovery algorithms",
+      "url": "https://openai.com/index/variational-option-discovery-algorithms",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2018-07-26T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Learning Montezuma’s Revenge from a single demonstration",
+      "url": "https://openai.com/index/learning-montezumas-revenge-from-a-single-demonstration",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2018-07-04T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Retro Contest: Results",
+      "url": "https://openai.com/index/retro-contest-results",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2018-06-22T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "GamePad: A learning environment for theorem proving",
+      "url": "https://openai.com/index/gamepad",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2018-06-02T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Retro Contest",
+      "url": "https://openai.com/index/retro-contest",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2018-04-05T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "On first-order meta-learning algorithms",
+      "url": "https://openai.com/index/on-first-order-meta-learning-algorithms",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2018-03-08T08:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Reptile: A scalable meta-learning algorithm",
+      "url": "https://openai.com/index/reptile",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2018-03-07T08:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Learning a hierarchy",
+      "url": "https://openai.com/index/learning-a-hierarchy",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2017-10-26T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Learning to model other minds",
+      "url": "https://openai.com/index/learning-to-model-other-minds",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2017-09-14T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "OpenAI Baselines: ACKTR & A2C",
+      "url": "https://openai.com/index/openai-baselines-acktr-a2c",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2017-08-18T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Better exploration with parameter noise",
+      "url": "https://openai.com/index/better-exploration-with-parameter-noise",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2017-07-27T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Proximal Policy Optimization",
+      "url": "https://openai.com/index/openai-baselines-ppo",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2017-07-20T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Learning from human preferences",
+      "url": "https://openai.com/index/learning-from-human-preferences",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2017-06-13T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "OpenAI Baselines: DQN",
+      "url": "https://openai.com/index/openai-baselines-dqn",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2017-05-24T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Evolution strategies as a scalable alternative to reinforcement learning",
+      "url": "https://openai.com/index/evolution-strategies",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2017-03-24T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "Faulty reward functions in the wild",
+      "url": "https://openai.com/index/faulty-reward-functions",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2016-12-21T08:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "OpenAI Gym Beta",
+      "url": "https://openai.com/index/openai-gym-beta",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2016-04-27T07:00:00+00:00",
+      "origin": "RSS/Atom"
+    }
+  ],
+  "feeds": [
+    {
+      "source": "Quanta · Computer science",
+      "state": "ok",
+      "count": 5,
+      "url": "https://www.quantamagazine.org/computer-science/feed/"
+    },
+    {
+      "source": "Computational Complexity",
+      "state": "ok",
+      "count": 25,
+      "url": "https://blog.computationalcomplexity.org/feeds/posts/default"
+    },
+    {
+      "source": "Google DeepMind",
+      "state": "ok",
+      "count": 11,
+      "url": "https://deepmind.google/blog/rss.xml"
+    },
+    {
+      "source": "OpenAI",
+      "state": "ok",
+      "count": 98,
+      "url": "https://openai.com/news/rss.xml"
+    }
+  ],
+  "lastAttempt": "2026-12-10T17:30:33+00:00"
+}
