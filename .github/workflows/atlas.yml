@@ -1,0 +1,122 @@
+name: Update and publish Theory Atlas
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'atlas-theory/**'
+      - '.github/workflows/atlas.yml'
+
+  schedule:
+    - cron: '17 4 * * *'
+
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Select operation mode'
+        type: choice
+        options:
+          - daily
+          - literature
+          - backfill
+          - build-only
+        default: daily
+
+      query:
+        description: 'Research topic or search query'
+        type: string
+        default: ''
+
+      pages:
+        description: 'Pages per query (1-20)'
+        type: string
+        default: ''
+
+      days:
+        description: 'Recent arXiv search window in days'
+        type: string
+        default: ''
+
+      start_year:
+        description: 'Historical search starting year'
+        type: string
+        default: '2015'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: theory-atlas-pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: atlas-theory
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate catalogue
+        run: python -m unittest discover -s tests -v
+
+      - name: Search and collect research papers
+        if: github.event_name != 'push' && inputs.mode != 'build-only'
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          MODE: ${{ inputs.mode || 'daily' }}
+          QUERY: ${{ inputs.query }}
+          PAGES: ${{ inputs.pages }}
+          DAYS: ${{ inputs.days }}
+          START_YEAR: ${{ inputs.start_year || '2015' }}
+        run: |
+          args=(--mode "$MODE" --start-year "$START_YEAR")
+
+          if [[ -n "$QUERY" ]]; then
+            args+=(--query "$QUERY")
+          fi
+
+          if [[ -n "$PAGES" ]]; then
+            args+=(--pages "$PAGES")
+          fi
+
+          if [[ -n "$DAYS" ]]; then
+            args+=(--days "$DAYS")
+          fi
+
+          python scripts/refresh.py "${args[@]}"
+
+      - name: Build Theory Atlas website
+        run: python scripts/build.py
+
+      - name: Publish site files for GitHub Pages
+        run: |
+          cp public/index.html index.html
+          cp public/catalog.json catalog.json
+
+      - name: Save updated research database
+        if: github.event_name != 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          git add data/archive.json data/status.json index.html catalog.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update research catalogue'
+            git push origin HEAD:master
+          fi

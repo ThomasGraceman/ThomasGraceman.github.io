@@ -1,0 +1,2484 @@
+{
+  "schema": 3,
+  "problems": {
+    "dynamic-spanners": {
+      "profile": {
+        "problem": "Fully dynamic graph spanners",
+        "definition": "Maintain a spanning subgraph H of G after each online edge update, with multiplicative distance distortion bounded by t.",
+        "equation": "d_{G}(u,v) ≤ d_{H}(u,v) ≤ t · d_{G}(u,v)",
+        "theorem": "Corollary 9.2 (formal statement); Theorem 1.1 (informal)",
+        "source": "https://arxiv.org/html/2601.20718v1",
+        "metrics": [
+          [
+            "Stretch",
+            "k^{19} · 2^{O(1/δ⁶)}",
+            "Multiplicative distance distortion"
+          ],
+          [
+            "Edges",
+            "O(n^{1+O(1/k)} log L)",
+            "For polynomial L, absorb log L in n^{O(1/k)}"
+          ],
+          [
+            "Update time",
+            "n^{O(δ)}",
+            "Worst-case per input edge update"
+          ],
+          [
+            "Recourse",
+            "n^{O(1/k)}",
+            "Number of output edge changes per update"
+          ]
+        ],
+        "model": [
+          [
+            "Graph",
+            "Simple, undirected; fixed n vertices"
+          ],
+          [
+            "Weights",
+            "Integral edge lengths 1 ≤ ℓ(e) ≤ L"
+          ],
+          [
+            "Dynamics",
+            "Initially empty; online insertions and deletions; at most n² updates in Corollary 9.2"
+          ],
+          [
+            "Algorithm",
+            "Deterministic; adaptive adversary"
+          ],
+          [
+            "Time guarantee",
+            "Worst-case, not amortized"
+          ],
+          [
+            "Parameters",
+            "512 ≤ k ≤ (log n)^{1/49}; 1/k ≤ δ ≤ 1/400; k and 1/δ integers"
+          ],
+          [
+            "Computational model",
+            "RAM variant / word size not separately indexed; consult full text"
+          ],
+          [
+            "Preprocessing / space",
+            "Not extracted separately; do not infer from spanner size"
+          ]
+        ],
+        "notation": [
+          [
+            "n",
+            "Number of vertices"
+          ],
+          [
+            "k",
+            "Stretch / density trade-off parameter"
+          ],
+          [
+            "δ",
+            "Update-time / stretch parameter"
+          ],
+          [
+            "L",
+            "Upper bound on integral edge length"
+          ],
+          [
+            "D",
+            "Number of deletions (APSP-based comparison only)"
+          ]
+        ],
+        "insight": "The new primitive is an internally routed decomposition: each cluster has a sparse subgraph supporting short, low-congestion routes within that cluster. A union of cluster subgraphs and uncovered edges gives a spanner.",
+        "caution": "Asymptotic tradeoff; the parameter range requires enormously large n. Hidden constants and exponents are unspecified. These results do not dominate all earlier results, and formal statement checking is not a proof audit.",
+        "proof": [
+          [
+            "External: Chuzhoy 2023",
+            "Well-connected graph embedding and decremental APSP (Theorems 2.7–2.8)",
+            "arxiv:2211.10556"
+          ],
+          [
+            "Internal: §6",
+            "EmbedOrScatter uses those two tools to route edges or scatter terminals.",
+            ""
+          ],
+          [
+            "Internal: Theorem 3.2",
+            "Maintain router decomposition in batched setting.",
+            ""
+          ],
+          [
+            "Internal: Theorem 1.3",
+            "Dynamic router decomposition via batching/deamortization.",
+            ""
+          ],
+          [
+            "Internal: Observation 9.1 + Corollary 9.2",
+            "Union of cluster routers and uncovered edges; weight bucketing yields the spanner.",
+            ""
+          ]
+        ],
+        "history": [
+          {
+            "id": "spanner-af05",
+            "year": 2005,
+            "label": "Small Stretch Spanners on Dynamic Graphs",
+            "stretch": "3 or 5",
+            "size": "See original paper",
+            "update": "O(Δ)",
+            "recourse": "Not recorded",
+            "mode": "Amortized",
+            "adversary": "Deterministic",
+            "model": "Fully dynamic; degree-dependent",
+            "note": "Early adaptive-update constructions; Δ is maximum vertex degree.",
+            "source": "https://arxiv.org/html/2601.20718v1"
+          },
+          {
+            "id": "spanner-elkin07",
+            "year": 2007,
+            "label": "Streaming and Fully Dynamic Centralized Algorithms for Constructing and Maintaining Sparse Spanners",
+            "stretch": "2k − 1",
+            "size": "O(k n^{1+1/k})",
+            "update": "O(m n^{−1/k})",
+            "recourse": "Not recorded",
+            "mode": "Amortized",
+            "adversary": "Oblivious randomized",
+            "model": "Fully dynamic; edge insertions/deletions",
+            "note": "Size/update from the later survey, Table 1; m refers to initial graph edge count in its discussion.",
+            "source": "https://arxiv.org/html/2601.20718v1"
+          },
+          {
+            "id": "spanner-bks12",
+            "year": 2012,
+            "label": "Fully Dynamic Randomized Algorithms for Graph Spanners",
+            "stretch": "2k − 1",
+            "size": "O(k n^{1+1/k} log n)",
+            "update": "min{O(k² log² n), 2^{O(k)}}",
+            "recourse": "Not recorded",
+            "mode": "Expected amortized",
+            "adversary": "Oblivious randomized",
+            "model": "Fully dynamic; edge insertions/deletions",
+            "note": "Near-optimal size/stretch with fast amortized update; not worst-case adaptive.",
+            "source": "https://arxiv.org/html/2601.20718v1"
+          },
+          {
+            "id": "arxiv:1606.07864",
+            "year": 2016,
+            "label": "Bodwin–Krinninger: 3-spanner",
+            "stretch": "3",
+            "size": "Õ(n^{3/2})",
+            "update": "Õ(n^{3/4})",
+            "recourse": "Not recorded",
+            "mode": "Worst-case w.h.p.",
+            "adversary": "Oblivious randomized",
+            "model": "Fully dynamic; edge insertions/deletions",
+            "note": "Early sublinear worst-case time, for stretch 3.",
+            "source": "https://arxiv.org/html/2601.20718v1"
+          },
+          {
+            "id": "arxiv:1606.07864",
+            "year": 2016,
+            "label": "Bodwin–Krinninger: 5-spanner",
+            "stretch": "5",
+            "size": "Õ(n^{4/3})",
+            "update": "Õ(n^{5/9})",
+            "recourse": "Not recorded",
+            "mode": "Worst-case w.h.p.",
+            "adversary": "Oblivious randomized",
+            "model": "Fully dynamic; edge insertions/deletions",
+            "note": "Separate stretch-5 tradeoff.",
+            "source": "https://arxiv.org/html/2601.20718v1"
+          },
+          {
+            "id": "arxiv:1804.04928",
+            "year": 2019,
+            "label": "Dynamic Low-Stretch Trees via Dynamic Low-Diameter Decompositions",
+            "stretch": "2k − 1",
+            "size": "O(n^{1+1/k} log n)",
+            "update": "O(k log² n)",
+            "recourse": "Not recorded",
+            "mode": "Amortized",
+            "adversary": "Oblivious randomized",
+            "model": "Fully dynamic; edge insertions/deletions",
+            "note": "Spanner result; improved factor k relative to BKS.",
+            "source": "https://arxiv.org/html/2601.20718v1"
+          },
+          {
+            "id": "arxiv:1810.10932",
+            "year": 2019,
+            "label": "A Deamortization Approach for Dynamic Spanner and Dynamic Maximal Matching",
+            "stretch": "2k − 1",
+            "size": "O(k n^{1+1/k})",
+            "update": "2^{O(k)} log³ n",
+            "recourse": "Not recorded",
+            "mode": "Worst-case (randomized)",
+            "adversary": "Oblivious randomized",
+            "model": "Fully dynamic; edge insertions/deletions",
+            "note": "Deamortization; bound as summarized in Chuzhoy–Parter Table 1.",
+            "source": "https://arxiv.org/html/2601.20718v1"
+          },
+          {
+            "id": "arxiv:2004.08432",
+            "year": 2022,
+            "label": "Bernstein et al. — amortized",
+            "stretch": "polylog n",
+            "size": "Õ(n)",
+            "update": "polylog n",
+            "recourse": "Not recorded",
+            "mode": "Amortized",
+            "adversary": "Adaptive randomized",
+            "model": "Fully dynamic; edge insertions/deletions",
+            "note": "Adaptive-adversary milestone; expander decomposition.",
+            "source": "https://arxiv.org/html/2601.20718v1"
+          },
+          {
+            "id": "arxiv:2004.08432",
+            "year": 2022,
+            "label": "Bernstein et al. — worst-case",
+            "stretch": "n^{o(1)}",
+            "size": "n^{1+o(1)}",
+            "update": "n^{o(1)}",
+            "recourse": "Not recorded",
+            "mode": "Worst-case",
+            "adversary": "Adaptive randomized",
+            "model": "Fully dynamic; edge insertions/deletions",
+            "note": "Worst-case variant as described in Chuzhoy–Parter.",
+            "source": "https://arxiv.org/html/2601.20718v1"
+          },
+          {
+            "id": "arxiv:2207.04954",
+            "year": 2022,
+            "label": "Bhattacharya et al. — general k",
+            "stretch": "2k − 1",
+            "size": "O(n^{1+1/k} log n)",
+            "update": "poly(n)",
+            "recourse": "O(log n) amortized",
+            "mode": "Worst-case polynomial",
+            "adversary": "Deterministic",
+            "model": "Fully dynamic; edge insertions/deletions",
+            "note": "Near-optimal recourse, not fast time. Separate from 3-spanner theorem.",
+            "source": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2022.17"
+          },
+          {
+            "id": "arxiv:2207.04954",
+            "year": 2022,
+            "label": "Bhattacharya et al. — 3-spanner",
+            "stretch": "3",
+            "size": "Õ(n^{3/2})",
+            "update": "Õ(√n)",
+            "recourse": "polylog n amortized",
+            "mode": "Worst-case",
+            "adversary": "Deterministic",
+            "model": "Fully dynamic; edge insertions/deletions",
+            "note": "Fast special case for stretch 3.",
+            "source": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2022.17"
+          },
+          {
+            "id": "flow23",
+            "year": 2023,
+            "label": "van den Brand et al. — flow spanner primitive",
+            "stretch": "n^{o(1)}",
+            "size": "n^{1+o(1)}",
+            "update": "degree-dependent × n^{o(1)}",
+            "recourse": "n^{o(1)}",
+            "mode": "Worst-case (degree dependent)",
+            "adversary": "Deterministic",
+            "model": "Bounded-degree / vertex-split setting; see original theorem",
+            "note": "Restricted graph primitive used in flow algorithm; degree dependence must not be hidden.",
+            "source": "https://arxiv.org/html/2601.20718v1"
+          },
+          {
+            "id": "arxiv:2601.20718",
+            "year": 2025,
+            "label": "Chuzhoy–Parter — Cor. 9.2 (full version 2026)",
+            "stretch": "k^{19} · 2^{O(1/δ⁶)}",
+            "size": "O(n^{1+O(1/k)} log L)",
+            "update": "n^{O(δ)}",
+            "recourse": "n^{O(1/k)}",
+            "mode": "Worst-case",
+            "adversary": "Deterministic",
+            "model": "Simple undirected; integral lengths [1,L]; initially empty; ≤ n² updates; parameter restrictions",
+            "note": "Corollary 9.2; weighted result with explicit L factor; informal theorem absorbs log L when L is polynomial.",
+            "source": "https://arxiv.org/html/2601.20718v1"
+          },
+          {
+            "id": "arxiv:2408.11368",
+            "year": 2025,
+            "label": "Kyng–Meierhans–Zöcklein — Thm 4",
+            "stretch": "ω(1) (arbitrary growing stretch)",
+            "size": "n^{1+o(1)}",
+            "update": "n^{o(1)}",
+            "recourse": "n^{1+o(1)} + n^{o(1)}D total",
+            "mode": "Amortized",
+            "adversary": "Deterministic via deterministic APSP",
+            "model": "Initially empty; undirected unweighted; arbitrary edge updates",
+            "note": "Theorem 4; D deletions. Different guarantee: total recourse, not per-update.",
+            "source": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/html/LIPIcs.ICALP.2025.111/LIPIcs.ICALP.2025.111.html"
+          }
+        ],
+        "coverage": "Curated milestone history (2005–2025 conference chronology; Jan 2026 full version). Includes all main lines in the selected paper’s Table 1 plus relevant recourse and APSP results. Not an exhaustive census of every variant or later preprint. Live searches add unreviewed candidates. Literature check: 10 December 2026; no claim of exhaustive coverage.",
+        "search": "fully dynamic spanner graph recourse adaptive adversary"
+      },
+      "papers": [
+        "spanner-af05",
+        "spanner-elkin07",
+        "spanner-bks12",
+        "arxiv:1606.07864",
+        "arxiv:1804.04928",
+        "arxiv:1810.10932",
+        "arxiv:2004.08432",
+        "arxiv:2207.04954",
+        "flow23",
+        "arxiv:2601.20718",
+        "arxiv:2408.11368"
+      ],
+      "featured": "arxiv:2601.20718"
+    }
+  },
+  "papers": [
+    {
+      "id": "arxiv:2601.20718",
+      "title": "Fully Dynamic Algorithms for Graph Spanners via Low-Diameter Router Decomposition",
+      "year": 2026,
+      "date": "2026-01-28",
+      "authors": [
+        "Julia Chuzhoy",
+        "Merav Parter"
+      ],
+      "ids": {
+        "arxiv": "2601.20718",
+        "doi": "10.1137/1.9781611978322.23"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2601.20718",
+        "full text": "https://arxiv.org/html/2601.20718v1",
+        "conference": "https://doi.org/10.1137/1.9781611978322.23"
+      },
+      "review": "Theorem statement checked against full text; proof not independently audited",
+      "claims": [
+        {
+          "bound": "n^{O(δ)} worst-case update",
+          "statement": "Corollary 9.2: stretch k^{19} · 2^{O(1/δ⁶)}, size O(n^{1+O(1/k)} log L), recourse n^{O(1/k)}.",
+          "model": "Initially empty simple undirected graph; integral edge lengths in [1,L]; at most n² updates in formal corollary; deterministic; 512 ≤ k ≤ (log n)^{1/49}; 1/k ≤ δ ≤ 1/400; k and 1/δ integers.",
+          "source": "https://arxiv.org/html/2601.20718v1",
+          "status": "Full-text statement checked; not a proof audit"
+        }
+      ],
+      "venue": "SODA 2025",
+      "deps": [
+        {
+          "target": "arxiv:2211.10556",
+          "kind": "Technical dependency",
+          "label": "Well-connected graphs + decremental APSP",
+          "evidence": "Theorems 2.7 and 2.8 quote prior results and are explicitly invoked in Section 6 (EmbedOrScatter).",
+          "url": "https://arxiv.org/html/2601.20718v1"
+        },
+        {
+          "target": "arxiv:2404.13446",
+          "kind": "Conceptual background",
+          "label": "Router / length-constrained expander concepts",
+          "evidence": "Sections 1 and 2.5; the paper explicitly distinguishes its proper router decomposition and says it does not use LC-expanders directly.",
+          "url": "https://arxiv.org/html/2601.20718v1"
+        },
+        {
+          "target": "arxiv:2402.18541",
+          "kind": "Cited technical context",
+          "label": "Dynamic distance oracle and router methods",
+          "evidence": "Cited in Sections 1 and 4; this edge does not assert a black-box theorem reduction.",
+          "url": "https://arxiv.org/html/2601.20718v1"
+        },
+        {
+          "target": "arxiv:2004.08432",
+          "kind": "Historical comparison",
+          "label": "Adaptive-update baseline",
+          "evidence": "Introduction and Table 1.",
+          "url": "https://arxiv.org/html/2601.20718v1"
+        },
+        {
+          "target": "arxiv:2207.04954",
+          "kind": "Historical comparison",
+          "label": "Recourse baseline",
+          "evidence": "Introduction discusses recourse tradeoffs.",
+          "url": "https://arxiv.org/html/2601.20718v1"
+        },
+        {
+          "target": "flow23",
+          "kind": "Historical comparison",
+          "label": "Degree-dependent deterministic primitive",
+          "evidence": "Introduction and Table 1.",
+          "url": "https://arxiv.org/html/2601.20718v1"
+        }
+      ],
+      "abstract": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "topics": [
+        "Dynamic graphs",
+        "Distances & sparsification",
+        "Graph algorithms"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "omega-exact",
+      "title": "The matrix multiplication exponent is nine fourths",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "area": "Matrix multiplication",
+      "type": "AI advance",
+      "ids": {},
+      "links": {
+        "paper": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "ω = 9/4",
+          "statement": "The authors claim a matching lower bound and identify the square matrix multiplication exponent over every field.",
+          "model": "Lean scope: division-free circuits computing formal polynomial identities over a field. The paper discusses division gates separately.",
+          "source": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Theorem linked",
+      "leanNote": "The authors link a Lean proof of the exact square exponent in the division-free formal circuit model. The tracker has not independently rebuilt it. Inherited annotation; not independently checked.",
+      "repos": [
+        "https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean"
+      ],
+      "deps": [],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Flows & optimization",
+        "Matrix multiplication",
+        "Complexity & lower bounds"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2611.01297",
+      "title": "Reading between the levels: new tools for the Thorup-Zwick hierarchy and their applications",
+      "year": 2026,
+      "venue": "",
+      "ids": {
+        "arxiv": "2611.01297"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.01297"
+      },
+      "abstract": "",
+      "authors": [],
+      "date": "",
+      "refs": [],
+      "claims": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "review": "Metadata only",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Other theory"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "meb26",
+      "title": "Minimum Enclosing Balls in High Dimensions: Optimal Approximation Across Models",
+      "authors": [
+        "J. Giliberti, M. Hajiaghayi & M. Monemizadeh"
+      ],
+      "year": 2026,
+      "area": "Computational geometry",
+      "type": "Algorithm",
+      "ids": {
+        "arxiv": "2612.12054"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.12054v2"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "O(dε⁻³ log n) update",
+          "statement": "The authors report a fully dynamic (2/√e + ε)-approximate minimum enclosing ball, alongside a sharp approximation threshold for streaming.",
+          "model": "Fully dynamic Euclidean points, worst-case update time, O(dn) space. The streaming lower bound applies to a different model.",
+          "source": "https://arxiv.org/abs/2612.12054v2",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No formalisation of this claim has been linked in the index. Inherited annotation; not independently checked.",
+      "repos": [],
+      "deps": [
+        {
+          "target": "chan14",
+          "kind": "Annotated relationship",
+          "label": "Improves a bound",
+          "evidence": "Improves the earlier reported 1.22 approximation and replaces the expected amortised update guarantee with a deterministic worst-case guarantee. This edge records a comparison of results.",
+          "url": "https://arxiv.org/abs/2612.12054v2"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Dynamic graphs",
+        "Geometry",
+        "Streaming & sublinear",
+        "Randomized & approximation"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "leandojo2",
+      "title": "LeanDojo-v2: A Comprehensive Library for AI-Assisted Theorem Proving in Lean",
+      "authors": [
+        "R. Hsiang et al."
+      ],
+      "year": 2026,
+      "area": "Automated reasoning",
+      "type": "AI advance",
+      "ids": {
+        "arxiv": "2611.09048"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.09048"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "Tool release",
+          "statement": "A Lean 4 framework combines theorem extraction, model training, proof search and IDE assistance.",
+          "model": "Software framework. No single complexity bound applies to the release.",
+          "source": "https://arxiv.org/abs/2611.09048",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Lean tooling",
+      "leanNote": "The package supports interactive tactic execution and whole-proof generation against Lean 4. Inherited annotation; not independently checked.",
+      "repos": [
+        "https://github.com/lean-dojo/LeanDojo-v2"
+      ],
+      "deps": [
+        {
+          "target": "leandojo",
+          "kind": "Annotated relationship",
+          "label": "Related work",
+          "evidence": "Extends the original LeanDojo stack.",
+          "url": "https://github.com/lean-dojo/LeanDojo-v2"
+        },
+        {
+          "target": "leanagent",
+          "kind": "Annotated relationship",
+          "label": "Related work",
+          "evidence": "Integrates the LeanAgent lifelong-learning pipeline.",
+          "url": "https://github.com/lean-dojo/LeanDojo-v2"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "AI & formal proofs"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "omega26",
+      "title": "Improving the matrix multiplication exponent with modern optimization and AlphaEvolve",
+      "authors": [
+        "E. Dupont et al."
+      ],
+      "year": 2026,
+      "area": "Matrix multiplication",
+      "type": "AI advance",
+      "ids": {
+        "arxiv": "2608.16884"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2608.16884"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "ω < 2.371177",
+          "statement": "A larger optimisation instance in the asymmetric laser method gives a sharper exponent bound. AlphaEvolve helps design the optimiser.",
+          "model": "Asymptotic square matrix multiplication in the arithmetic model.",
+          "source": "https://arxiv.org/abs/2608.16884",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No Lean evidence recorded for this particular bound. Inherited annotation; not independently checked.",
+      "repos": [],
+      "deps": [
+        {
+          "target": "omega24",
+          "kind": "Annotated relationship",
+          "label": "Related work",
+          "evidence": "Uses the theorem translating a feasible asymmetric optimisation solution into an exponent bound.",
+          "url": "https://arxiv.org/abs/2608.16884"
+        },
+        {
+          "target": "alphaevolve",
+          "kind": "Annotated relationship",
+          "label": "Related work",
+          "evidence": "Uses the AlphaEvolve coding agent to improve the optimisation algorithm.",
+          "url": "https://arxiv.org/abs/2608.16884"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Flows & optimization",
+        "Matrix multiplication",
+        "AI & formal proofs"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "orient26",
+      "title": "Dynamic Edge Orientation in Iterated Logarithmic Time",
+      "authors": [
+        "G. M. Domingues et al."
+      ],
+      "year": 2026,
+      "area": "Graph algorithms",
+      "type": "Algorithm",
+      "ids": {
+        "arxiv": "2612.13679"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.13679"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "Cₖ log⁽ᵏ⁺¹⁾ n amortised",
+          "statement": "For each fixed k ≥ 1 the authors bound out-degree by Cₖα while maintaining a dynamic orientation in iterated-logarithmic amortised update time.",
+          "model": "Initially empty graph on n vertices. Arboricity stays at most α. Cₖ = 2^(2^O(k)), and log⁽ᵏ⁺¹⁾ is the iterated logarithm.",
+          "source": "https://arxiv.org/abs/2612.13679",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No formalisation of this claim has been linked in the index. Inherited annotation; not independently checked.",
+      "repos": [],
+      "deps": [],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Dynamic graphs",
+        "Graph algorithms"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "omega-upper",
+      "title": "An Upper Bound of 9/4 for the Matrix Multiplication Exponent",
+      "authors": [
+        "OpenAI"
+      ],
+      "year": 2026,
+      "area": "Matrix multiplication",
+      "type": "AI advance",
+      "ids": {},
+      "links": {
+        "paper": "https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "ω ≤ 9/4",
+          "statement": "The preprint claims an upper bound of nine fourths for the complex square matrix multiplication exponent.",
+          "model": "Asymptotic square multiplication over the complex numbers in the arithmetic model.",
+          "source": "https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Theorem linked",
+      "leanNote": "The linked Lean source states the complex square exponent upper bound. The tracker has not independently rebuilt the development. Inherited annotation; not independently checked.",
+      "repos": [
+        "https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/MatrixMultiplication/Main.lean"
+      ],
+      "deps": [],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Matrix multiplication"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2602.07868",
+      "title": "A Faster Directed Single-Source Shortest Path Algorithm",
+      "year": 2026,
+      "venue": "ICALP 2026",
+      "ids": {
+        "arxiv": "2602.07868"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2602.07868"
+      },
+      "review": "Abstract-supported author claim",
+      "claims": [
+        {
+          "bound": "O(m√log n + √(mn log n log log n))",
+          "statement": "Reports deterministic directed single-source shortest paths.",
+          "model": "Static directed graph; real non-negative edge weights.",
+          "source": "https://arxiv.org/abs/2602.07868",
+          "status": "Reported in abstract; theorem not independently verified"
+        }
+      ],
+      "abstract": "",
+      "authors": [],
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Distances & sparsification"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2508.03613",
+      "title": "Goedel-Prover-V2: Scaling Formal Theorem Proving with Scaffolded Data Synthesis and Self-Correction",
+      "year": 2025,
+      "date": "2025-08-05",
+      "authors": [
+        "Yong Lin",
+        "Shange Tang",
+        "Bohan Lyu",
+        "et al."
+      ],
+      "ids": {
+        "arxiv": "2508.03613"
+      },
+      "sources": [
+        "arXiv seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2508.03613"
+      },
+      "repos": [
+        "https://github.com/Goedel-LM/Goedel-Prover-V2"
+      ],
+      "type": "AI advance",
+      "lean": "Lean tooling",
+      "leanNote": "Repository linked by the authors. No independent proof build performed.",
+      "abstract": "",
+      "refs": [],
+      "claims": [],
+      "venue": "",
+      "review": "Metadata only",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "AI & formal proofs"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2504.21801",
+      "title": "DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition",
+      "year": 2025,
+      "date": "2025-04-30",
+      "authors": [
+        "Z. Z. Ren",
+        "Zhihong Shao",
+        "Junxiao Song",
+        "et al."
+      ],
+      "ids": {
+        "arxiv": "2504.21801"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2504.21801"
+      },
+      "type": "AI advance",
+      "lean": "Lean tooling",
+      "leanNote": "Paper describes automated proof generation in Lean 4; not a verified algorithm theorem.",
+      "repos": [
+        "https://github.com/deepseek-ai/DeepSeek-Prover-V2"
+      ],
+      "abstract": "",
+      "refs": [],
+      "claims": [],
+      "venue": "",
+      "review": "Metadata only",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Other theory"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2504.17033",
+      "title": "Breaking the Sorting Barrier for Directed Single-Source Shortest Paths",
+      "year": 2025,
+      "date": "2025-04-23",
+      "authors": [
+        "Ran Duan",
+        "Jiayi Mao",
+        "Xiao Mao",
+        "Xinkai Shu",
+        "Longhui Yin"
+      ],
+      "ids": {
+        "arxiv": "2504.17033"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2504.17033"
+      },
+      "review": "Abstract-supported author claim",
+      "claims": [
+        {
+          "bound": "O(m log^(2/3) n)",
+          "statement": "Reports deterministic SSSP that improves on the Dijkstra sorting barrier for sparse graphs.",
+          "model": "Static directed graph; real non-negative weights; comparison-addition model.",
+          "source": "https://arxiv.org/abs/2504.17033",
+          "status": "Reported in abstract; theorem not independently verified"
+        }
+      ],
+      "abstract": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "venue": "",
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Distances & sparsification",
+        "Graph algorithms"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2502.07640",
+      "title": "Goedel-Prover: A Frontier Model for Open-Source Automated Theorem Proving",
+      "year": 2025,
+      "date": "2025-02-11",
+      "authors": [
+        "Yong Lin",
+        "Shange Tang",
+        "Bohan Lyu",
+        "Jiayun Wu",
+        "Hongzhou Lin",
+        "Kaiyu Yang",
+        "Jia Li",
+        "Mengzhou Xia",
+        "Danqi Chen",
+        "Sanjeev Arora",
+        "Chi Jin"
+      ],
+      "ids": {
+        "arxiv": "2502.07640"
+      },
+      "sources": [
+        "arXiv seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2502.07640"
+      },
+      "type": "AI advance",
+      "lean": "Lean tooling",
+      "leanNote": "The paper describes a Lean 4 proof-generation system; no specific algorithm theorem is verified here.",
+      "abstract": "",
+      "refs": [],
+      "claims": [],
+      "repos": [],
+      "venue": "",
+      "review": "Metadata only",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "AI & formal proofs"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "diameter25",
+      "title": "Streaming Diameter of High-Dimensional Points",
+      "authors": [
+        "M. M. Halldórsson, N. Matsakis & P. Veselý"
+      ],
+      "year": 2025,
+      "area": "Computational geometry",
+      "type": "Algorithm",
+      "ids": {
+        "doi": "10.4230/lipics.esa.2025.58"
+      },
+      "links": {
+        "paper": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2025.58"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "O(ε⁻² log(1/ε)) points",
+          "statement": "Maintains a deterministic streaming summary for diameter and farthest-neighbour queries with a √2 + ε approximation.",
+          "model": "Insertion-only Euclidean stream in high dimension. The bound counts stored points, each with d coordinates.",
+          "source": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2025.58",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No formalisation of this claim has been linked in the index. Inherited annotation; not independently checked.",
+      "repos": [],
+      "deps": [],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Distances & sparsification",
+        "Geometry",
+        "Streaming & sublinear",
+        "Randomized & approximation"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "alphaevolve",
+      "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+      "authors": [
+        "A. Novikov et al."
+      ],
+      "year": 2025,
+      "area": "Matrix multiplication",
+      "type": "AI advance",
+      "ids": {
+        "arxiv": "2506.13131"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2506.13131"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "48 multiplications",
+          "statement": "An evolutionary coding agent discovers a search procedure yielding a 48-multiplication algorithm for two complex 4 × 4 matrices.",
+          "model": "Fixed-size complex matrix product. The count is for scalar multiplications.",
+          "source": "https://arxiv.org/abs/2506.13131",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No Lean evidence recorded for this particular bound. Inherited annotation; not independently checked.",
+      "repos": [
+        "https://github.com/google-deepmind/alphaevolve_results"
+      ],
+      "deps": [],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Matrix multiplication",
+        "AI & formal proofs"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2502.11999",
+      "title": "Algorithm Engineering of SSSP with Negative Edge Weights",
+      "year": 2025,
+      "venue": "SEA 2025",
+      "ids": {
+        "arxiv": "2502.11999"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2502.11999"
+      },
+      "abstract": "",
+      "authors": [],
+      "date": "",
+      "refs": [],
+      "claims": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "review": "Metadata only",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Other theory"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2408.11368",
+      "title": "A Simple Dynamic Spanner via APSP",
+      "authors": [
+        "Rasmus Kyng",
+        "Simon Meierhans",
+        "Gernot Zöcklein"
+      ],
+      "year": 2025,
+      "venue": "ICALP 2025; preprint 2024",
+      "ids": {
+        "arxiv": "2408.11368",
+        "doi": "10.4230/lipics.icalp.2025.111"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2408.11368"
+      },
+      "sources": [
+        "Problem history curation"
+      ],
+      "review": "Source-statement checked; proof not independently audited",
+      "claims": [
+        {
+          "bound": "n^{o(1)}",
+          "statement": "Stretch: ω(1) (arbitrary growing stretch); size: n^{1+o(1)}; recourse: n^{1+o(1)} + n^{o(1)}D total.",
+          "model": "Initially empty; undirected unweighted; arbitrary edge updates; Deterministic via deterministic APSP; Amortized.",
+          "source": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/html/LIPIcs.ICALP.2025.111/LIPIcs.ICALP.2025.111.html",
+          "status": "Source-statement checked; proof not audited"
+        }
+      ],
+      "deps": [
+        {
+          "target": "arxiv:2601.20718",
+          "kind": "Historical comparison",
+          "label": "Independent sublogarithmic stretch work",
+          "evidence": "Section 1.2 says independent work prompted addition of Theorem 4; not a black-box dependency.",
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/html/LIPIcs.ICALP.2025.111/LIPIcs.ICALP.2025.111.html"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "topics": [
+        "Dynamic graphs",
+        "Distances & sparsification"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2408.08152",
+      "title": "DeepSeek-Prover-V1.5: Harnessing Proof Assistant Feedback for Reinforcement Learning and Monte-Carlo Tree Search",
+      "year": 2024,
+      "date": "2024-08-15",
+      "authors": [
+        "Huajian Xin",
+        "Z. Z. Ren",
+        "Junxiao Song",
+        "et al."
+      ],
+      "ids": {
+        "arxiv": "2408.08152"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2408.08152"
+      },
+      "type": "AI advance",
+      "lean": "Lean tooling",
+      "leanNote": "Paper describes automated proof generation in Lean 4; not a verified algorithm theorem.",
+      "abstract": "",
+      "refs": [],
+      "claims": [],
+      "repos": [],
+      "venue": "",
+      "review": "Metadata only",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "AI & formal proofs"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2407.11214",
+      "title": "PutnamBench: Evaluating Neural Theorem-Provers on the Putnam Mathematical Competition",
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "ids": {
+        "arxiv": "2407.11214"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2407.11214"
+      },
+      "repos": [
+        "https://github.com/trishullab/PutnamBench"
+      ],
+      "lean": "Lean tooling",
+      "leanNote": "Benchmark including Lean 4; not an algorithm theorem proof.",
+      "type": "AI advance",
+      "abstract": "",
+      "authors": [],
+      "date": "",
+      "refs": [],
+      "claims": [],
+      "review": "Metadata only",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Other theory"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2404.13446",
+      "title": "New Structures and Algorithms for Length-Constrained Expander Decompositions",
+      "authors": [
+        "Bernhard Haeupler",
+        "D. Ellis Hershkowitz",
+        "Zihan Tan"
+      ],
+      "year": 2024,
+      "venue": "FOCS 2024",
+      "ids": {
+        "arxiv": "2404.13446"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2404.13446"
+      },
+      "sources": [
+        "References in Chuzhoy–Parter"
+      ],
+      "review": "Bibliographic record; see linked paper",
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "claims": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Other theory"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "omega24",
+      "title": "More Asymmetry Yields Faster Matrix Multiplication",
+      "authors": [
+        "J. Alman et al."
+      ],
+      "year": 2024,
+      "area": "Matrix multiplication",
+      "type": "Algorithm",
+      "ids": {
+        "arxiv": "2404.16349"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2404.16349"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "ω < 2.371339",
+          "statement": "An asymmetric laser-method analysis lowers the claimed upper bound on the square exponent.",
+          "model": "Asymptotic exponent for arithmetic operations on square matrices.",
+          "source": "https://arxiv.org/abs/2404.16349",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No Lean evidence recorded for this particular bound. Inherited annotation; not independently checked.",
+      "repos": [],
+      "deps": [
+        {
+          "target": "omega23",
+          "kind": "Annotated relationship",
+          "label": "Related work",
+          "evidence": "Develops the 2023 laser-method analysis and removes a symmetry restriction.",
+          "url": "https://arxiv.org/abs/2404.16349"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Matrix multiplication"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "leanagent",
+      "title": "LeanAgent: Lifelong Learning for Formal Theorem Proving",
+      "authors": [
+        "A. Kumarappan et al."
+      ],
+      "year": 2024,
+      "area": "Automated reasoning",
+      "type": "AI advance",
+      "ids": {
+        "arxiv": "2410.06209"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2410.06209"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "155 proofs",
+          "statement": "The authors report filling 155 previously unproved theorem statements across 23 Lean repositories using continual training and retrieval.",
+          "model": "Empirical count over the selected Lean repositories.",
+          "source": "https://arxiv.org/abs/2410.06209",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Lean tooling",
+      "leanNote": "The authors release Lean proof-search software and report completed Lean proofs. Inherited annotation; not independently checked.",
+      "repos": [
+        "https://github.com/lean-dojo/LeanAgent"
+      ],
+      "deps": [
+        {
+          "target": "leandojo",
+          "kind": "Annotated relationship",
+          "label": "Related work",
+          "evidence": "Uses LeanDojo to extract statements and proofs and starts from ReProver’s retriever.",
+          "url": "https://arxiv.org/abs/2410.06209"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "AI & formal proofs"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2402.18541",
+      "title": "Dynamic Deterministic Constant-Approximate Distance Oracles with n^ε Worst-Case Update Time",
+      "authors": [
+        "Bernhard Haeupler",
+        "Yaowei Long",
+        "Thatchaphol Saranurak"
+      ],
+      "year": 2024,
+      "venue": "FOCS 2024",
+      "ids": {
+        "arxiv": "2402.18541"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2402.18541"
+      },
+      "sources": [
+        "References in Chuzhoy–Parter"
+      ],
+      "review": "Bibliographic record; see linked paper",
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "claims": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Dynamic graphs",
+        "Randomized & approximation"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "flow24",
+      "title": "Almost-Linear Time Algorithms for Decremental Graphs: Min-Cost Flow and More via Duality",
+      "authors": [
+        "J. van den Brand et al."
+      ],
+      "year": 2024,
+      "area": "Graph algorithms",
+      "type": "Algorithm",
+      "ids": {
+        "arxiv": "2407.10830"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2407.10830"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "m¹⁺ᵒ⁽¹⁾ total time",
+          "statement": "A dual cut-based framework tracks whether a feasible flow of cost at most a specified threshold still exists as the graph loses capacity.",
+          "model": "Decremental directed graph. Total update time for a threshold decision over the sequence.",
+          "source": "https://arxiv.org/abs/2407.10830",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No formalisation of this claim has been linked in the index. Inherited annotation; not independently checked.",
+      "repos": [],
+      "deps": [
+        {
+          "target": "flow22",
+          "kind": "Annotated relationship",
+          "label": "Related work",
+          "evidence": "Uses the dual of the minimum-ratio cycle formulation for flow, maintaining approximate cuts under updates.",
+          "url": "https://arxiv.org/abs/2407.10830"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Flows & optimization",
+        "Dynamic graphs",
+        "Graph algorithms"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "omega23",
+      "title": "New Bounds for Matrix Multiplication: from Alpha to Omega",
+      "authors": [
+        "V. Vassilevska Williams et al."
+      ],
+      "year": 2023,
+      "area": "Matrix multiplication",
+      "type": "Algorithm",
+      "ids": {
+        "arxiv": "2307.07970"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2307.07970"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "ω ≤ 2.371552",
+          "statement": "A refinement of the laser method improves the square exponent bound and also yields a dual exponent of at least 0.321334.",
+          "model": "Arithmetic operations on square matrices of growing dimension. The dual exponent concerns rectangular products.",
+          "source": "https://arxiv.org/abs/2307.07970",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No Lean evidence recorded for this particular bound. Inherited annotation; not independently checked.",
+      "repos": [],
+      "deps": [],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Matrix multiplication"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2304.05279",
+      "title": "Negative-Weight Single-Source Shortest Paths in Near-Linear Time: Now Faster!",
+      "year": 2023,
+      "venue": "",
+      "ids": {
+        "arxiv": "2304.05279"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2304.05279"
+      },
+      "abstract": "",
+      "authors": [],
+      "date": "",
+      "refs": [],
+      "claims": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "review": "Metadata only",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Distances & sparsification"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "leandojo",
+      "title": "LeanDojo: Theorem Proving with Retrieval-Augmented Language Models",
+      "authors": [
+        "K. Yang et al."
+      ],
+      "year": 2023,
+      "area": "Automated reasoning",
+      "type": "AI advance",
+      "ids": {
+        "arxiv": "2306.15626"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2306.15626"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "98,734 theorems",
+          "statement": "LeanDojo releases a proof corpus and a retrieval-augmented prover that selects premises from the accessible library.",
+          "model": "Corpus size for the original Lean benchmark. No asymptotic runtime is claimed here.",
+          "source": "https://arxiv.org/abs/2306.15626",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Lean tooling",
+      "leanNote": "The repository contains a prover that interacts with Lean. The reported benchmark performance is empirical. Inherited annotation; not independently checked.",
+      "repos": [
+        "https://github.com/lean-dojo/ReProver"
+      ],
+      "deps": [],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "AI & formal proofs"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2211.10556",
+      "title": "A Distanced Matching Game, Decremental APSP in Expanders, and Faster Deterministic Algorithms for Graph Cut Problems",
+      "authors": [
+        "Julia Chuzhoy"
+      ],
+      "year": 2023,
+      "venue": "SODA 2023",
+      "ids": {
+        "arxiv": "2211.10556"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2211.10556"
+      },
+      "sources": [
+        "References in Chuzhoy–Parter"
+      ],
+      "review": "Bibliographic record; see linked paper",
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "claims": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Flows & optimization",
+        "Dynamic graphs",
+        "Graph algorithms"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "flow23",
+      "title": "A Deterministic Almost-Linear Time Algorithm for Minimum-Cost Flow",
+      "authors": [
+        "J. van den Brand et al."
+      ],
+      "year": 2023,
+      "area": "Graph algorithms",
+      "type": "Algorithm",
+      "ids": {
+        "arxiv": "2309.16629"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2309.16629"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "m¹⁺ᵒ⁽¹⁾ time",
+          "statement": "Deterministic sparsification removes the need for random choices in the almost-linear flow framework.",
+          "model": "Deterministic, static directed graph with m edges and polynomially bounded integral costs, capacities and demands.",
+          "source": "https://arxiv.org/abs/2309.16629",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No formalisation of this claim has been linked in the index. Inherited annotation; not independently checked.",
+      "repos": [],
+      "deps": [
+        {
+          "target": "flow22",
+          "kind": "Annotated relationship",
+          "label": "Related work",
+          "evidence": "Derandomises the earlier minimum-ratio cycle framework using deterministic vertex and edge sparsification.",
+          "url": "https://arxiv.org/abs/2309.16629"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Flows & optimization",
+        "Distances & sparsification",
+        "Graph algorithms"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2207.04954",
+      "title": "Simple Dynamic Spanners with Near-Optimal Recourse Against an Adaptive Adversary",
+      "authors": [
+        "Sayan Bhattacharya",
+        "Thatchaphol Saranurak",
+        "Pattara Sukprasert"
+      ],
+      "year": 2022,
+      "venue": "ESA 2022",
+      "ids": {
+        "arxiv": "2207.04954",
+        "doi": "10.4230/lipics.esa.2022.17"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2207.04954"
+      },
+      "sources": [
+        "Problem history curation"
+      ],
+      "review": "Source-statement checked; proof not independently audited",
+      "claims": [
+        {
+          "bound": "poly(n)",
+          "statement": "Stretch: 2k − 1; size: O(n^{1+1/k} log n); recourse: O(log n) amortized.",
+          "model": "Fully dynamic; edge insertions/deletions; Deterministic; Worst-case polynomial.",
+          "source": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2022.17",
+          "status": "Source-statement checked; proof not audited"
+        },
+        {
+          "bound": "Õ(√n)",
+          "statement": "Stretch: 3; size: Õ(n^{3/2}); recourse: polylog n amortized.",
+          "model": "Fully dynamic; edge insertions/deletions; Deterministic; Worst-case.",
+          "source": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2022.17",
+          "status": "Source-statement checked; proof not audited"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Dynamic graphs",
+        "Distances & sparsification"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2203.03456",
+      "title": "Negative-Weight Single-Source Shortest Paths in Near-linear Time",
+      "year": 2022,
+      "venue": "",
+      "ids": {
+        "arxiv": "2203.03456"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2203.03456"
+      },
+      "review": "Abstract-supported author claim",
+      "claims": [
+        {
+          "bound": "O(m log^8 n log W)",
+          "statement": "Reports a randomized near-linear-time SSSP algorithm for negative weights.",
+          "model": "Static directed graph; integer edge weights with magnitude bounded by W; randomised algorithm.",
+          "source": "https://arxiv.org/abs/2203.03456",
+          "status": "Reported in abstract; theorem not independently verified"
+        }
+      ],
+      "authors": [
+        "Aaron Bernstein",
+        "Danupon Nanongkai",
+        "Christian Wulff-Nilsen"
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Distances & sparsification",
+        "Randomized & approximation"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "flow22",
+      "title": "Maximum Flow and Minimum-Cost Flow in Almost-Linear Time",
+      "authors": [
+        "L. Chen et al."
+      ],
+      "year": 2022,
+      "area": "Graph algorithms",
+      "type": "Algorithm",
+      "ids": {
+        "arxiv": "2203.00671"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2203.00671"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "m¹⁺ᵒ⁽¹⁾ time",
+          "statement": "The authors achieve almost-linear time for exact directed flow using a sequence of approximate minimum-ratio cycle computations.",
+          "model": "Randomised, static directed graph with m edges and polynomially bounded integral costs, capacities and demands.",
+          "source": "https://arxiv.org/abs/2203.00671",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No formalisation of this claim has been linked in the index. Inherited annotation; not independently checked.",
+      "repos": [],
+      "deps": [],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Flows & optimization",
+        "Randomized & approximation",
+        "Graph algorithms"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2004.08432",
+      "title": "Fully-Dynamic Graph Sparsifiers Against an Adaptive Adversary",
+      "authors": [
+        "Aaron Bernstein",
+        "Jan van den Brand",
+        "Maximilian Probst Gutenberg",
+        "Danupon Nanongkai",
+        "Thatchaphol Saranurak",
+        "Aaron Sidford",
+        "He Sun"
+      ],
+      "year": 2022,
+      "venue": "ICALP 2022 (preprint 2020)",
+      "ids": {
+        "arxiv": "2004.08432"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/2004.08432"
+      },
+      "sources": [
+        "Problem history curation"
+      ],
+      "review": "Source-statement checked; proof not independently audited",
+      "claims": [
+        {
+          "bound": "polylog n",
+          "statement": "Stretch: polylog n; size: Õ(n); recourse: Not recorded.",
+          "model": "Fully dynamic; edge insertions/deletions; Adaptive randomized; Amortized.",
+          "source": "https://arxiv.org/html/2601.20718v1",
+          "status": "Source-statement checked; proof not audited"
+        },
+        {
+          "bound": "n^{o(1)}",
+          "statement": "Stretch: n^{o(1)}; size: n^{1+o(1)}; recourse: Not recorded.",
+          "model": "Fully dynamic; edge insertions/deletions; Adaptive randomized; Worst-case.",
+          "source": "https://arxiv.org/html/2601.20718v1",
+          "status": "Source-statement checked; proof not audited"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Dynamic graphs",
+        "Distances & sparsification",
+        "Graph algorithms"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "alphatensor",
+      "title": "Discovering faster matrix multiplication algorithms with reinforcement learning",
+      "authors": [
+        "A. Fawzi et al."
+      ],
+      "year": 2022,
+      "area": "Matrix multiplication",
+      "type": "AI advance",
+      "ids": {},
+      "links": {
+        "paper": "https://www.nature.com/articles/s41586-022-05172-4"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "47 multiplications",
+          "statement": "Reinforcement learning finds a bilinear algorithm using 47 multiplications for a pair of 4 × 4 matrices over the two-element field.",
+          "model": "Fixed-size multiplication over F₂. The count excludes additions.",
+          "source": "https://www.nature.com/articles/s41586-022-05172-4",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No Lean evidence recorded for this particular bound. Inherited annotation; not independently checked.",
+      "repos": [
+        "https://github.com/google-deepmind/alphatensor"
+      ],
+      "deps": [],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Matrix multiplication"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:2005.02368",
+      "title": "Fast Dynamic Cuts, Distances and Effective Resistances via Vertex Sparsifiers",
+      "year": 2020,
+      "venue": "FOCS 2020",
+      "ids": {
+        "arxiv": "2005.02368"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/2005.02368"
+      },
+      "review": "Abstract-supported author claim",
+      "claims": [
+        {
+          "bound": "Õ(n^(2/3+o(1)) ε^−O(1)) amortised",
+          "statement": "Reports a fully dynamic (1+ε)-approximation for all-pairs effective resistance.",
+          "model": "Fully dynamic graph; effective-resistance approximation; amortised update; other results in the paper have different models.",
+          "source": "https://arxiv.org/abs/2005.02368",
+          "status": "Reported in abstract; theorem not independently verified"
+        }
+      ],
+      "abstract": "",
+      "authors": [],
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Flows & optimization",
+        "Dynamic graphs",
+        "Distances & sparsification",
+        "Randomized & approximation"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:1909.03152",
+      "title": "Graph Spanners: A Tutorial Review",
+      "year": 2019,
+      "authors": [],
+      "ids": {
+        "arxiv": "1909.03152"
+      },
+      "sources": [
+        "Source-linked seed metadata"
+      ],
+      "links": {
+        "paper": "https://arxiv.org/abs/1909.03152"
+      },
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "claims": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "venue": "",
+      "type": "Paper",
+      "review": "Metadata only",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Distances & sparsification",
+        "Graph algorithms"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:1804.04928",
+      "title": "Dynamic Low-Stretch Trees via Dynamic Low-Diameter Decompositions",
+      "authors": [
+        "Sebastian Forster",
+        "Gramoz Goranci"
+      ],
+      "year": 2019,
+      "venue": "STOC 2019",
+      "ids": {
+        "arxiv": "1804.04928"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/1804.04928"
+      },
+      "sources": [
+        "Problem history curation"
+      ],
+      "review": "Source-statement checked; proof not independently audited",
+      "claims": [
+        {
+          "bound": "O(k log² n)",
+          "statement": "Stretch: 2k − 1; size: O(n^{1+1/k} log n); recourse: Not recorded.",
+          "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Amortized.",
+          "source": "https://arxiv.org/html/2601.20718v1",
+          "status": "Source-statement checked; proof not audited"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Dynamic graphs",
+        "Distances & sparsification"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:1810.10932",
+      "title": "A Deamortization Approach for Dynamic Spanner and Dynamic Maximal Matching",
+      "authors": [
+        "Aaron Bernstein",
+        "Sebastian Forster",
+        "Monika Henzinger"
+      ],
+      "year": 2019,
+      "venue": "SODA 2019 / TALG 2021",
+      "ids": {
+        "arxiv": "1810.10932"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/1810.10932"
+      },
+      "sources": [
+        "Problem history curation"
+      ],
+      "review": "Source-statement checked; proof not independently audited",
+      "claims": [
+        {
+          "bound": "2^{O(k)} log³ n",
+          "statement": "Stretch: 2k − 1; size: O(k n^{1+1/k}); recourse: Not recorded.",
+          "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Worst-case (randomized).",
+          "source": "https://arxiv.org/html/2601.20718v1",
+          "status": "Source-statement checked; proof not audited"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Flows & optimization",
+        "Dynamic graphs",
+        "Distances & sparsification"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "arxiv:1606.07864",
+      "title": "Fully Dynamic Spanners with Worst-Case Update Time",
+      "authors": [
+        "Greg Bodwin",
+        "Sebastian Krinninger"
+      ],
+      "year": 2016,
+      "venue": "ESA 2016",
+      "ids": {
+        "arxiv": "1606.07864"
+      },
+      "links": {
+        "paper": "https://arxiv.org/abs/1606.07864"
+      },
+      "sources": [
+        "Problem history curation"
+      ],
+      "review": "Source-statement checked; proof not independently audited",
+      "claims": [
+        {
+          "bound": "Õ(n^{3/4})",
+          "statement": "Stretch: 3; size: Õ(n^{3/2}); recourse: Not recorded.",
+          "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Worst-case w.h.p..",
+          "source": "https://arxiv.org/html/2601.20718v1",
+          "status": "Source-statement checked; proof not audited"
+        },
+        {
+          "bound": "Õ(n^{5/9})",
+          "statement": "Stretch: 5; size: Õ(n^{4/3}); recourse: Not recorded.",
+          "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Worst-case w.h.p..",
+          "source": "https://arxiv.org/html/2601.20718v1",
+          "status": "Source-statement checked; proof not audited"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Dynamic graphs",
+        "Distances & sparsification"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "chan14",
+      "title": "Streaming and dynamic algorithms for minimum enclosing balls in high dimensions",
+      "authors": [
+        "T. M. Chan & V. Pathak"
+      ],
+      "year": 2014,
+      "area": "Computational geometry",
+      "type": "Algorithm",
+      "ids": {},
+      "links": {
+        "paper": "https://www.sciencedirect.com/science/article/pii/S0925772113000588"
+      },
+      "sources": [
+        "Original catalogue"
+      ],
+      "review": "Inherited annotation — review required",
+      "claims": [
+        {
+          "bound": "O(d log n) expected amortised",
+          "statement": "Maintains a 1.22-approximate minimum enclosing ball under point insertions and deletions.",
+          "model": "Fully dynamic high-dimensional Euclidean points. Expected amortised update time and O(dn) space.",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0925772113000588",
+          "status": "Inherited author claim; not independently verified"
+        }
+      ],
+      "lean": "Unknown",
+      "leanNote": "No formalisation of this claim has been linked in the index. Inherited annotation; not independently checked.",
+      "repos": [],
+      "deps": [],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "venue": "",
+      "citationCount": null,
+      "topics": [
+        "Dynamic graphs",
+        "Geometry",
+        "Streaming & sublinear",
+        "Randomized & approximation"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "spanner-bks12",
+      "title": "Fully Dynamic Randomized Algorithms for Graph Spanners",
+      "authors": [
+        "Surender Baswana",
+        "Sumeet Khurana",
+        "Soumojit Sarkar"
+      ],
+      "year": 2012,
+      "venue": "ACM TALG 2012",
+      "ids": {},
+      "links": {
+        "paper": "https://www.cse.iitk.ac.in/users/sbaswana/Papers-published/dyn-spanner.pdf"
+      },
+      "sources": [
+        "Problem history curation"
+      ],
+      "review": "Source-statement checked; proof not independently audited",
+      "claims": [
+        {
+          "bound": "min{O(k² log² n), 2^{O(k)}}",
+          "statement": "Stretch: 2k − 1; size: O(k n^{1+1/k} log n); recourse: Not recorded.",
+          "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Expected amortized.",
+          "source": "https://arxiv.org/html/2601.20718v1",
+          "status": "Source-statement checked; proof not audited"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Dynamic graphs",
+        "Distances & sparsification",
+        "Randomized & approximation",
+        "Graph algorithms"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "spanner-elkin07",
+      "title": "Streaming and Fully Dynamic Centralized Algorithms for Constructing and Maintaining Sparse Spanners",
+      "authors": [
+        "Michael Elkin"
+      ],
+      "year": 2007,
+      "venue": "SPAA 2007 / journal 2011",
+      "ids": {},
+      "links": {
+        "paper": "https://www.bgu.ac.il/en/researcher/michael-elkin/publications/316976533/"
+      },
+      "sources": [
+        "Problem history curation"
+      ],
+      "review": "Source-statement checked; proof not independently audited",
+      "claims": [
+        {
+          "bound": "O(m n^{−1/k})",
+          "statement": "Stretch: 2k − 1; size: O(k n^{1+1/k}); recourse: Not recorded.",
+          "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Amortized.",
+          "source": "https://arxiv.org/html/2601.20718v1",
+          "status": "Source-statement checked; proof not audited"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Dynamic graphs",
+        "Distances & sparsification",
+        "Streaming & sublinear"
+      ],
+      "candidates": []
+    },
+    {
+      "id": "spanner-af05",
+      "title": "Small Stretch Spanners on Dynamic Graphs",
+      "authors": [
+        "Giorgio Ausiello",
+        "Paolo Franciosa",
+        "Giuseppe Italiano"
+      ],
+      "year": 2005,
+      "venue": "ESA 2005 / journal 2006",
+      "ids": {},
+      "links": {
+        "paper": "https://www.jgaa.info/index.php/jgaa/article/view/paper133"
+      },
+      "sources": [
+        "Problem history curation"
+      ],
+      "review": "Source-statement checked; proof not independently audited",
+      "claims": [
+        {
+          "bound": "O(Δ)",
+          "statement": "Stretch: 3 or 5; size: See original paper; recourse: Not recorded.",
+          "model": "Fully dynamic; degree-dependent; Deterministic; Amortized.",
+          "source": "https://arxiv.org/html/2601.20718v1",
+          "status": "Source-statement checked; proof not audited"
+        }
+      ],
+      "abstract": "",
+      "date": "",
+      "refs": [],
+      "lean": "Unknown",
+      "leanNote": "No formalization evidence recorded.",
+      "repos": [],
+      "type": "Paper",
+      "citationCount": null,
+      "deps": [],
+      "topics": [
+        "Dynamic graphs",
+        "Distances & sparsification",
+        "Graph algorithms"
+      ],
+      "candidates": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "meb26",
+      "to": "chan14",
+      "kind": "Annotated relationship",
+      "label": "Improves a bound",
+      "evidence": "Improves the earlier reported 1.22 approximation and replaces the expected amortised update guarantee with a deterministic worst-case guarantee. This edge records a comparison of results.",
+      "url": "https://arxiv.org/abs/2612.12054v2"
+    },
+    {
+      "from": "leandojo2",
+      "to": "leandojo",
+      "kind": "Annotated relationship",
+      "label": "Related work",
+      "evidence": "Extends the original LeanDojo stack.",
+      "url": "https://github.com/lean-dojo/LeanDojo-v2"
+    },
+    {
+      "from": "leandojo2",
+      "to": "leanagent",
+      "kind": "Annotated relationship",
+      "label": "Related work",
+      "evidence": "Integrates the LeanAgent lifelong-learning pipeline.",
+      "url": "https://github.com/lean-dojo/LeanDojo-v2"
+    },
+    {
+      "from": "omega26",
+      "to": "omega24",
+      "kind": "Annotated relationship",
+      "label": "Related work",
+      "evidence": "Uses the theorem translating a feasible asymmetric optimisation solution into an exponent bound.",
+      "url": "https://arxiv.org/abs/2608.16884"
+    },
+    {
+      "from": "omega26",
+      "to": "alphaevolve",
+      "kind": "Annotated relationship",
+      "label": "Related work",
+      "evidence": "Uses the AlphaEvolve coding agent to improve the optimisation algorithm.",
+      "url": "https://arxiv.org/abs/2608.16884"
+    },
+    {
+      "from": "leanagent",
+      "to": "leandojo",
+      "kind": "Annotated relationship",
+      "label": "Related work",
+      "evidence": "Uses LeanDojo to extract statements and proofs and starts from ReProver’s retriever.",
+      "url": "https://arxiv.org/abs/2410.06209"
+    },
+    {
+      "from": "flow24",
+      "to": "flow22",
+      "kind": "Annotated relationship",
+      "label": "Related work",
+      "evidence": "Uses the dual of the minimum-ratio cycle formulation for flow, maintaining approximate cuts under updates.",
+      "url": "https://arxiv.org/abs/2407.10830"
+    },
+    {
+      "from": "omega24",
+      "to": "omega23",
+      "kind": "Annotated relationship",
+      "label": "Related work",
+      "evidence": "Develops the 2023 laser-method analysis and removes a symmetry restriction.",
+      "url": "https://arxiv.org/abs/2404.16349"
+    },
+    {
+      "from": "flow23",
+      "to": "flow22",
+      "kind": "Annotated relationship",
+      "label": "Related work",
+      "evidence": "Derandomises the earlier minimum-ratio cycle framework using deterministic vertex and edge sparsification.",
+      "url": "https://arxiv.org/abs/2309.16629"
+    },
+    {
+      "from": "arxiv:2601.20718",
+      "to": "arxiv:2211.10556",
+      "kind": "Technical dependency",
+      "label": "Well-connected graphs + decremental APSP",
+      "evidence": "Theorems 2.7 and 2.8 quote prior results and are explicitly invoked in Section 6 (EmbedOrScatter).",
+      "url": "https://arxiv.org/html/2601.20718v1"
+    },
+    {
+      "from": "arxiv:2601.20718",
+      "to": "arxiv:2404.13446",
+      "kind": "Conceptual background",
+      "label": "Router / length-constrained expander concepts",
+      "evidence": "Sections 1 and 2.5; the paper explicitly distinguishes its proper router decomposition and says it does not use LC-expanders directly.",
+      "url": "https://arxiv.org/html/2601.20718v1"
+    },
+    {
+      "from": "arxiv:2601.20718",
+      "to": "arxiv:2402.18541",
+      "kind": "Cited technical context",
+      "label": "Dynamic distance oracle and router methods",
+      "evidence": "Cited in Sections 1 and 4; this edge does not assert a black-box theorem reduction.",
+      "url": "https://arxiv.org/html/2601.20718v1"
+    },
+    {
+      "from": "arxiv:2601.20718",
+      "to": "arxiv:2004.08432",
+      "kind": "Historical comparison",
+      "label": "Adaptive-update baseline",
+      "evidence": "Introduction and Table 1.",
+      "url": "https://arxiv.org/html/2601.20718v1"
+    },
+    {
+      "from": "arxiv:2601.20718",
+      "to": "arxiv:2207.04954",
+      "kind": "Historical comparison",
+      "label": "Recourse baseline",
+      "evidence": "Introduction discusses recourse tradeoffs.",
+      "url": "https://arxiv.org/html/2601.20718v1"
+    },
+    {
+      "from": "arxiv:2601.20718",
+      "to": "flow23",
+      "kind": "Historical comparison",
+      "label": "Degree-dependent deterministic primitive",
+      "evidence": "Introduction and Table 1.",
+      "url": "https://arxiv.org/html/2601.20718v1"
+    },
+    {
+      "from": "arxiv:2408.11368",
+      "to": "arxiv:2601.20718",
+      "kind": "Historical comparison",
+      "label": "Independent sublogarithmic stretch work",
+      "evidence": "Section 1.2 says independent work prompted addition of Theorem 4; not a black-box dependency.",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/html/LIPIcs.ICALP.2025.111/LIPIcs.ICALP.2025.111.html"
+    }
+  ],
+  "status": {
+    "runs": [],
+    "note": "Seed snapshot only. Run the GitHub Actions workflow to collect literature. No automatic source refresh has succeeded yet."
+  },
+  "config": {
+    "arxiv_queries": [
+      "cat:cs.DS",
+      "cat:cs.CC",
+      "cat:cs.DM",
+      "cat:cs.CG",
+      "cat:math.CO",
+      "cat:math.OC AND (abs:algorithm OR abs:complexity)",
+      "cat:cs.LO AND (abs:proof OR abs:complexity)",
+      "(cat:cs.AI OR cat:cs.LG) AND (abs:\"theorem proving\" OR abs:\"algorithm discovery\" OR abs:\"formal mathematics\")",
+      "(cat:cs.DC OR cat:cs.IT) AND (abs:\"graph algorithm\" OR abs:\"lower bound\")"
+    ],
+    "literature_queries": [
+      "dynamic graph algorithms",
+      "minimum cost flow",
+      "shortest paths",
+      "graph spanners hopsets",
+      "vertex sparsifiers",
+      "spectral sparsification",
+      "approximation algorithms",
+      "fine grained complexity",
+      "parameterized complexity",
+      "matrix multiplication algorithms",
+      "computational geometry",
+      "streaming algorithms",
+      "randomized algorithms",
+      "online algorithms",
+      "distributed graph algorithms",
+      "communication complexity",
+      "circuit complexity",
+      "combinatorial optimization",
+      "submodular optimization",
+      "algorithmic game theory",
+      "quantum algorithms",
+      "proof complexity",
+      "formal theorem proving Lean",
+      "AI algorithm discovery",
+      "derandomization",
+      "data structures",
+      "matching algorithms",
+      "linear programming algorithms"
+    ],
+    "venues": [
+      "SODA",
+      "STOC",
+      "FOCS",
+      "ESA",
+      "ICALP",
+      "ITCS",
+      "APPROX",
+      "RANDOM",
+      "SoCG",
+      "PODS",
+      "STACS",
+      "MFCS",
+      "CCC",
+      "SPAA",
+      "DISC",
+      "PODC",
+      "ISAAC",
+      "WADS",
+      "ALENEX",
+      "LIPIcs",
+      "NeurIPS",
+      "ICLR",
+      "ICML",
+      "ITP",
+      "CPP"
+    ],
+    "recent_days": 14,
+    "arxiv_pages_per_query": 3,
+    "arxiv_page_size": 100,
+    "literature_queries_per_run": 5,
+    "literature_page_size": 40,
+    "openalex_enabled": true,
+    "dblp_enabled": true,
+    "max_records": 30000
+  },
+  "topics": [
+    "Flows & optimization",
+    "Dynamic graphs",
+    "Distances & sparsification",
+    "Matrix multiplication",
+    "Geometry",
+    "Complexity & lower bounds",
+    "AI & formal proofs",
+    "Streaming & sublinear",
+    "Distributed & parallel",
+    "Randomized & approximation",
+    "Data structures",
+    "Quantum & information",
+    "Online & games",
+    "Graph algorithms",
+    "Other theory"
+  ]
+}

@@ -180,6 +180,13 @@ exclude:
   - README
   - tmp
   - vendor
+  - atlas-theory/scripts
+  - atlas-theory/src
+  - atlas-theory/tests
+  - atlas-theory/data
+  - atlas-theory/public
+  - atlas-theory/.github
+  - atlas-theory/README.md
 keep_files:
   - .git
   - .svn

@@ -1,0 +1,738 @@
+[
+  {
+    "id": "arxiv:2502.07640",
+    "title": "Goedel-Prover: A Frontier Model for Open-Source Automated Theorem Proving",
+    "year": 2025,
+    "date": "2025-02-11",
+    "authors": [
+      "Yong Lin",
+      "Shange Tang",
+      "Bohan Lyu",
+      "Jiayun Wu",
+      "Hongzhou Lin",
+      "Kaiyu Yang",
+      "Jia Li",
+      "Mengzhou Xia",
+      "Danqi Chen",
+      "Sanjeev Arora",
+      "Chi Jin"
+    ],
+    "ids": {
+      "arxiv": "2502.07640"
+    },
+    "sources": [
+      "arXiv seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2502.07640"
+    },
+    "type": "AI advance",
+    "lean": "Lean tooling",
+    "leanNote": "The paper describes a Lean 4 proof-generation system; no specific algorithm theorem is verified here."
+  },
+  {
+    "id": "arxiv:2508.03613",
+    "title": "Goedel-Prover-V2: Scaling Formal Theorem Proving with Scaffolded Data Synthesis and Self-Correction",
+    "year": 2025,
+    "date": "2025-08-05",
+    "authors": [
+      "Yong Lin",
+      "Shange Tang",
+      "Bohan Lyu",
+      "et al."
+    ],
+    "ids": {
+      "arxiv": "2508.03613"
+    },
+    "sources": [
+      "arXiv seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2508.03613"
+    },
+    "repos": [
+      "https://github.com/Goedel-LM/Goedel-Prover-V2"
+    ],
+    "type": "AI advance",
+    "lean": "Lean tooling",
+    "leanNote": "Repository linked by the authors. No independent proof build performed."
+  },
+  {
+    "id": "arxiv:2005.02368",
+    "title": "Fast Dynamic Cuts, Distances and Effective Resistances via Vertex Sparsifiers",
+    "year": 2020,
+    "venue": "FOCS 2020",
+    "ids": {
+      "arxiv": "2005.02368"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2005.02368"
+    },
+    "review": "Abstract-supported author claim",
+    "claims": [
+      {
+        "bound": "Õ(n^(2/3+o(1)) ε^−O(1)) amortised",
+        "statement": "Reports a fully dynamic (1+ε)-approximation for all-pairs effective resistance.",
+        "model": "Fully dynamic graph; effective-resistance approximation; amortised update; other results in the paper have different models.",
+        "source": "https://arxiv.org/abs/2005.02368",
+        "status": "Reported in abstract; theorem not independently verified"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:2203.03456",
+    "title": "Negative-Weight Single-Source Shortest Paths in Near-linear Time",
+    "year": 2022,
+    "venue": "",
+    "ids": {
+      "arxiv": "2203.03456"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2203.03456"
+    },
+    "review": "Abstract-supported author claim",
+    "claims": [
+      {
+        "bound": "O(m log^8 n log W)",
+        "statement": "Reports a randomized near-linear-time SSSP algorithm for negative weights.",
+        "model": "Static directed graph; integer edge weights with magnitude bounded by W; randomised algorithm.",
+        "source": "https://arxiv.org/abs/2203.03456",
+        "status": "Reported in abstract; theorem not independently verified"
+      }
+    ],
+    "authors": [
+      "Aaron Bernstein",
+      "Danupon Nanongkai",
+      "Christian Wulff-Nilsen"
+    ]
+  },
+  {
+    "id": "arxiv:2304.05279",
+    "title": "Negative-Weight Single-Source Shortest Paths in Near-Linear Time: Now Faster!",
+    "year": 2023,
+    "venue": "",
+    "ids": {
+      "arxiv": "2304.05279"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2304.05279"
+    }
+  },
+  {
+    "id": "arxiv:2611.01297",
+    "title": "Reading between the levels: new tools for the Thorup-Zwick hierarchy and their applications",
+    "year": 2026,
+    "venue": "",
+    "ids": {
+      "arxiv": "2611.01297"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.01297"
+    }
+  },
+  {
+    "id": "arxiv:2602.07868",
+    "title": "A Faster Directed Single-Source Shortest Path Algorithm",
+    "year": 2026,
+    "venue": "ICALP 2026",
+    "ids": {
+      "arxiv": "2602.07868"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2602.07868"
+    },
+    "review": "Abstract-supported author claim",
+    "claims": [
+      {
+        "bound": "O(m√log n + √(mn log n log log n))",
+        "statement": "Reports deterministic directed single-source shortest paths.",
+        "model": "Static directed graph; real non-negative edge weights.",
+        "source": "https://arxiv.org/abs/2602.07868",
+        "status": "Reported in abstract; theorem not independently verified"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:2502.11999",
+    "title": "Algorithm Engineering of SSSP with Negative Edge Weights",
+    "year": 2025,
+    "venue": "SEA 2025",
+    "ids": {
+      "arxiv": "2502.11999"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2502.11999"
+    }
+  },
+  {
+    "id": "arxiv:2407.11214",
+    "title": "PutnamBench: Evaluating Neural Theorem-Provers on the Putnam Mathematical Competition",
+    "year": 2024,
+    "venue": "NeurIPS 2024",
+    "ids": {
+      "arxiv": "2407.11214"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2407.11214"
+    },
+    "repos": [
+      "https://github.com/trishullab/PutnamBench"
+    ],
+    "lean": "Lean tooling",
+    "leanNote": "Benchmark including Lean 4; not an algorithm theorem proof.",
+    "type": "AI advance"
+  },
+  {
+    "id": "arxiv:2504.17033",
+    "title": "Breaking the Sorting Barrier for Directed Single-Source Shortest Paths",
+    "year": 2025,
+    "date": "2025-04-23",
+    "authors": [
+      "Ran Duan",
+      "Jiayi Mao",
+      "Xiao Mao",
+      "Xinkai Shu",
+      "Longhui Yin"
+    ],
+    "ids": {
+      "arxiv": "2504.17033"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2504.17033"
+    },
+    "review": "Abstract-supported author claim",
+    "claims": [
+      {
+        "bound": "O(m log^(2/3) n)",
+        "statement": "Reports deterministic SSSP that improves on the Dijkstra sorting barrier for sparse graphs.",
+        "model": "Static directed graph; real non-negative weights; comparison-addition model.",
+        "source": "https://arxiv.org/abs/2504.17033",
+        "status": "Reported in abstract; theorem not independently verified"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:2601.20718",
+    "title": "Fully Dynamic Algorithms for Graph Spanners via Low-Diameter Router Decomposition",
+    "year": 2026,
+    "date": "2026-01-28",
+    "authors": [
+      "Julia Chuzhoy",
+      "Merav Parter"
+    ],
+    "ids": {
+      "arxiv": "2601.20718",
+      "doi": "10.1137/1.9781611978322.23"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2601.20718",
+      "full text": "https://arxiv.org/html/2601.20718v1",
+      "conference": "https://doi.org/10.1137/1.9781611978322.23"
+    },
+    "review": "Theorem statement checked against full text; proof not independently audited",
+    "claims": [
+      {
+        "bound": "n^{O(δ)} worst-case update",
+        "statement": "Corollary 9.2: stretch k^{19} · 2^{O(1/δ⁶)}, size O(n^{1+O(1/k)} log L), recourse n^{O(1/k)}.",
+        "model": "Initially empty simple undirected graph; integral edge lengths in [1,L]; at most n² updates in formal corollary; deterministic; 512 ≤ k ≤ (log n)^{1/49}; 1/k ≤ δ ≤ 1/400; k and 1/δ integers.",
+        "source": "https://arxiv.org/html/2601.20718v1",
+        "status": "Full-text statement checked; not a proof audit"
+      }
+    ],
+    "venue": "SODA 2025",
+    "deps": [
+      {
+        "target": "arxiv:2211.10556",
+        "kind": "Technical dependency",
+        "label": "Well-connected graphs + decremental APSP",
+        "evidence": "Theorems 2.7 and 2.8 quote prior results and are explicitly invoked in Section 6 (EmbedOrScatter).",
+        "url": "https://arxiv.org/html/2601.20718v1"
+      },
+      {
+        "target": "arxiv:2404.13446",
+        "kind": "Conceptual background",
+        "label": "Router / length-constrained expander concepts",
+        "evidence": "Sections 1 and 2.5; the paper explicitly distinguishes its proper router decomposition and says it does not use LC-expanders directly.",
+        "url": "https://arxiv.org/html/2601.20718v1"
+      },
+      {
+        "target": "arxiv:2402.18541",
+        "kind": "Cited technical context",
+        "label": "Dynamic distance oracle and router methods",
+        "evidence": "Cited in Sections 1 and 4; this edge does not assert a black-box theorem reduction.",
+        "url": "https://arxiv.org/html/2601.20718v1"
+      },
+      {
+        "target": "arxiv:2004.08432",
+        "kind": "Historical comparison",
+        "label": "Adaptive-update baseline",
+        "evidence": "Introduction and Table 1.",
+        "url": "https://arxiv.org/html/2601.20718v1"
+      },
+      {
+        "target": "arxiv:2207.04954",
+        "kind": "Historical comparison",
+        "label": "Recourse baseline",
+        "evidence": "Introduction discusses recourse tradeoffs.",
+        "url": "https://arxiv.org/html/2601.20718v1"
+      },
+      {
+        "target": "flow23",
+        "kind": "Historical comparison",
+        "label": "Degree-dependent deterministic primitive",
+        "evidence": "Introduction and Table 1.",
+        "url": "https://arxiv.org/html/2601.20718v1"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:2408.08152",
+    "title": "DeepSeek-Prover-V1.5: Harnessing Proof Assistant Feedback for Reinforcement Learning and Monte-Carlo Tree Search",
+    "year": 2024,
+    "date": "2024-08-15",
+    "authors": [
+      "Huajian Xin",
+      "Z. Z. Ren",
+      "Junxiao Song",
+      "et al."
+    ],
+    "ids": {
+      "arxiv": "2408.08152"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2408.08152"
+    },
+    "type": "AI advance",
+    "lean": "Lean tooling",
+    "leanNote": "Paper describes automated proof generation in Lean 4; not a verified algorithm theorem."
+  },
+  {
+    "id": "arxiv:2504.21801",
+    "title": "DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition",
+    "year": 2025,
+    "date": "2025-04-30",
+    "authors": [
+      "Z. Z. Ren",
+      "Zhihong Shao",
+      "Junxiao Song",
+      "et al."
+    ],
+    "ids": {
+      "arxiv": "2504.21801"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/2504.21801"
+    },
+    "type": "AI advance",
+    "lean": "Lean tooling",
+    "leanNote": "Paper describes automated proof generation in Lean 4; not a verified algorithm theorem.",
+    "repos": [
+      "https://github.com/deepseek-ai/DeepSeek-Prover-V2"
+    ]
+  },
+  {
+    "id": "arxiv:1909.03152",
+    "title": "Graph Spanners: A Tutorial Review",
+    "year": 2019,
+    "authors": [],
+    "ids": {
+      "arxiv": "1909.03152"
+    },
+    "sources": [
+      "Source-linked seed metadata"
+    ],
+    "links": {
+      "paper": "https://arxiv.org/abs/1909.03152"
+    }
+  },
+  {
+    "id": "spanner-af05",
+    "title": "Small Stretch Spanners on Dynamic Graphs",
+    "authors": [
+      "Giorgio Ausiello",
+      "Paolo Franciosa",
+      "Giuseppe Italiano"
+    ],
+    "year": 2005,
+    "venue": "ESA 2005 / journal 2006",
+    "ids": {},
+    "links": {
+      "paper": "https://www.jgaa.info/index.php/jgaa/article/view/paper133"
+    },
+    "sources": [
+      "Problem history curation"
+    ],
+    "review": "Source-statement checked; proof not independently audited",
+    "claims": [
+      {
+        "bound": "O(Δ)",
+        "statement": "Stretch: 3 or 5; size: See original paper; recourse: Not recorded.",
+        "model": "Fully dynamic; degree-dependent; Deterministic; Amortized.",
+        "source": "https://arxiv.org/html/2601.20718v1",
+        "status": "Source-statement checked; proof not audited"
+      }
+    ]
+  },
+  {
+    "id": "spanner-elkin07",
+    "title": "Streaming and Fully Dynamic Centralized Algorithms for Constructing and Maintaining Sparse Spanners",
+    "authors": [
+      "Michael Elkin"
+    ],
+    "year": 2007,
+    "venue": "SPAA 2007 / journal 2011",
+    "ids": {},
+    "links": {
+      "paper": "https://www.bgu.ac.il/en/researcher/michael-elkin/publications/316976533/"
+    },
+    "sources": [
+      "Problem history curation"
+    ],
+    "review": "Source-statement checked; proof not independently audited",
+    "claims": [
+      {
+        "bound": "O(m n^{−1/k})",
+        "statement": "Stretch: 2k − 1; size: O(k n^{1+1/k}); recourse: Not recorded.",
+        "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Amortized.",
+        "source": "https://arxiv.org/html/2601.20718v1",
+        "status": "Source-statement checked; proof not audited"
+      }
+    ]
+  },
+  {
+    "id": "spanner-bks12",
+    "title": "Fully Dynamic Randomized Algorithms for Graph Spanners",
+    "authors": [
+      "Surender Baswana",
+      "Sumeet Khurana",
+      "Soumojit Sarkar"
+    ],
+    "year": 2012,
+    "venue": "ACM TALG 2012",
+    "ids": {},
+    "links": {
+      "paper": "https://www.cse.iitk.ac.in/users/sbaswana/Papers-published/dyn-spanner.pdf"
+    },
+    "sources": [
+      "Problem history curation"
+    ],
+    "review": "Source-statement checked; proof not independently audited",
+    "claims": [
+      {
+        "bound": "min{O(k² log² n), 2^{O(k)}}",
+        "statement": "Stretch: 2k − 1; size: O(k n^{1+1/k} log n); recourse: Not recorded.",
+        "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Expected amortized.",
+        "source": "https://arxiv.org/html/2601.20718v1",
+        "status": "Source-statement checked; proof not audited"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:1606.07864",
+    "title": "Fully Dynamic Spanners with Worst-Case Update Time",
+    "authors": [
+      "Greg Bodwin",
+      "Sebastian Krinninger"
+    ],
+    "year": 2016,
+    "venue": "ESA 2016",
+    "ids": {
+      "arxiv": "1606.07864"
+    },
+    "links": {
+      "paper": "https://arxiv.org/abs/1606.07864"
+    },
+    "sources": [
+      "Problem history curation"
+    ],
+    "review": "Source-statement checked; proof not independently audited",
+    "claims": [
+      {
+        "bound": "Õ(n^{3/4})",
+        "statement": "Stretch: 3; size: Õ(n^{3/2}); recourse: Not recorded.",
+        "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Worst-case w.h.p..",
+        "source": "https://arxiv.org/html/2601.20718v1",
+        "status": "Source-statement checked; proof not audited"
+      },
+      {
+        "bound": "Õ(n^{5/9})",
+        "statement": "Stretch: 5; size: Õ(n^{4/3}); recourse: Not recorded.",
+        "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Worst-case w.h.p..",
+        "source": "https://arxiv.org/html/2601.20718v1",
+        "status": "Source-statement checked; proof not audited"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:1804.04928",
+    "title": "Dynamic Low-Stretch Trees via Dynamic Low-Diameter Decompositions",
+    "authors": [
+      "Sebastian Forster",
+      "Gramoz Goranci"
+    ],
+    "year": 2019,
+    "venue": "STOC 2019",
+    "ids": {
+      "arxiv": "1804.04928"
+    },
+    "links": {
+      "paper": "https://arxiv.org/abs/1804.04928"
+    },
+    "sources": [
+      "Problem history curation"
+    ],
+    "review": "Source-statement checked; proof not independently audited",
+    "claims": [
+      {
+        "bound": "O(k log² n)",
+        "statement": "Stretch: 2k − 1; size: O(n^{1+1/k} log n); recourse: Not recorded.",
+        "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Amortized.",
+        "source": "https://arxiv.org/html/2601.20718v1",
+        "status": "Source-statement checked; proof not audited"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:1810.10932",
+    "title": "A Deamortization Approach for Dynamic Spanner and Dynamic Maximal Matching",
+    "authors": [
+      "Aaron Bernstein",
+      "Sebastian Forster",
+      "Monika Henzinger"
+    ],
+    "year": 2019,
+    "venue": "SODA 2019 / TALG 2021",
+    "ids": {
+      "arxiv": "1810.10932"
+    },
+    "links": {
+      "paper": "https://arxiv.org/abs/1810.10932"
+    },
+    "sources": [
+      "Problem history curation"
+    ],
+    "review": "Source-statement checked; proof not independently audited",
+    "claims": [
+      {
+        "bound": "2^{O(k)} log³ n",
+        "statement": "Stretch: 2k − 1; size: O(k n^{1+1/k}); recourse: Not recorded.",
+        "model": "Fully dynamic; edge insertions/deletions; Oblivious randomized; Worst-case (randomized).",
+        "source": "https://arxiv.org/html/2601.20718v1",
+        "status": "Source-statement checked; proof not audited"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:2004.08432",
+    "title": "Fully-Dynamic Graph Sparsifiers Against an Adaptive Adversary",
+    "authors": [
+      "Aaron Bernstein",
+      "Jan van den Brand",
+      "Maximilian Probst Gutenberg",
+      "Danupon Nanongkai",
+      "Thatchaphol Saranurak",
+      "Aaron Sidford",
+      "He Sun"
+    ],
+    "year": 2022,
+    "venue": "ICALP 2022 (preprint 2020)",
+    "ids": {
+      "arxiv": "2004.08432"
+    },
+    "links": {
+      "paper": "https://arxiv.org/abs/2004.08432"
+    },
+    "sources": [
+      "Problem history curation"
+    ],
+    "review": "Source-statement checked; proof not independently audited",
+    "claims": [
+      {
+        "bound": "polylog n",
+        "statement": "Stretch: polylog n; size: Õ(n); recourse: Not recorded.",
+        "model": "Fully dynamic; edge insertions/deletions; Adaptive randomized; Amortized.",
+        "source": "https://arxiv.org/html/2601.20718v1",
+        "status": "Source-statement checked; proof not audited"
+      },
+      {
+        "bound": "n^{o(1)}",
+        "statement": "Stretch: n^{o(1)}; size: n^{1+o(1)}; recourse: Not recorded.",
+        "model": "Fully dynamic; edge insertions/deletions; Adaptive randomized; Worst-case.",
+        "source": "https://arxiv.org/html/2601.20718v1",
+        "status": "Source-statement checked; proof not audited"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:2207.04954",
+    "title": "Simple Dynamic Spanners with Near-Optimal Recourse Against an Adaptive Adversary",
+    "authors": [
+      "Sayan Bhattacharya",
+      "Thatchaphol Saranurak",
+      "Pattara Sukprasert"
+    ],
+    "year": 2022,
+    "venue": "ESA 2022",
+    "ids": {
+      "arxiv": "2207.04954",
+      "doi": "10.4230/lipics.esa.2022.17"
+    },
+    "links": {
+      "paper": "https://arxiv.org/abs/2207.04954"
+    },
+    "sources": [
+      "Problem history curation"
+    ],
+    "review": "Source-statement checked; proof not independently audited",
+    "claims": [
+      {
+        "bound": "poly(n)",
+        "statement": "Stretch: 2k − 1; size: O(n^{1+1/k} log n); recourse: O(log n) amortized.",
+        "model": "Fully dynamic; edge insertions/deletions; Deterministic; Worst-case polynomial.",
+        "source": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2022.17",
+        "status": "Source-statement checked; proof not audited"
+      },
+      {
+        "bound": "Õ(√n)",
+        "statement": "Stretch: 3; size: Õ(n^{3/2}); recourse: polylog n amortized.",
+        "model": "Fully dynamic; edge insertions/deletions; Deterministic; Worst-case.",
+        "source": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2022.17",
+        "status": "Source-statement checked; proof not audited"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:2408.11368",
+    "title": "A Simple Dynamic Spanner via APSP",
+    "authors": [
+      "Rasmus Kyng",
+      "Simon Meierhans",
+      "Gernot Zöcklein"
+    ],
+    "year": 2025,
+    "venue": "ICALP 2025; preprint 2024",
+    "ids": {
+      "arxiv": "2408.11368",
+      "doi": "10.4230/lipics.icalp.2025.111"
+    },
+    "links": {
+      "paper": "https://arxiv.org/abs/2408.11368"
+    },
+    "sources": [
+      "Problem history curation"
+    ],
+    "review": "Source-statement checked; proof not independently audited",
+    "claims": [
+      {
+        "bound": "n^{o(1)}",
+        "statement": "Stretch: ω(1) (arbitrary growing stretch); size: n^{1+o(1)}; recourse: n^{1+o(1)} + n^{o(1)}D total.",
+        "model": "Initially empty; undirected unweighted; arbitrary edge updates; Deterministic via deterministic APSP; Amortized.",
+        "source": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/html/LIPIcs.ICALP.2025.111/LIPIcs.ICALP.2025.111.html",
+        "status": "Source-statement checked; proof not audited"
+      }
+    ],
+    "deps": [
+      {
+        "target": "arxiv:2601.20718",
+        "kind": "Historical comparison",
+        "label": "Independent sublogarithmic stretch work",
+        "evidence": "Section 1.2 says independent work prompted addition of Theorem 4; not a black-box dependency.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/html/LIPIcs.ICALP.2025.111/LIPIcs.ICALP.2025.111.html"
+      }
+    ]
+  },
+  {
+    "id": "arxiv:2211.10556",
+    "title": "A Distanced Matching Game, Decremental APSP in Expanders, and Faster Deterministic Algorithms for Graph Cut Problems",
+    "authors": [
+      "Julia Chuzhoy"
+    ],
+    "year": 2023,
+    "venue": "SODA 2023",
+    "ids": {
+      "arxiv": "2211.10556"
+    },
+    "links": {
+      "paper": "https://arxiv.org/abs/2211.10556"
+    },
+    "sources": [
+      "References in Chuzhoy–Parter"
+    ],
+    "review": "Bibliographic record; see linked paper"
+  },
+  {
+    "id": "arxiv:2404.13446",
+    "title": "New Structures and Algorithms for Length-Constrained Expander Decompositions",
+    "authors": [
+      "Bernhard Haeupler",
+      "D. Ellis Hershkowitz",
+      "Zihan Tan"
+    ],
+    "year": 2024,
+    "venue": "FOCS 2024",
+    "ids": {
+      "arxiv": "2404.13446"
+    },
+    "links": {
+      "paper": "https://arxiv.org/abs/2404.13446"
+    },
+    "sources": [
+      "References in Chuzhoy–Parter"
+    ],
+    "review": "Bibliographic record; see linked paper"
+  },
+  {
+    "id": "arxiv:2402.18541",
+    "title": "Dynamic Deterministic Constant-Approximate Distance Oracles with n^ε Worst-Case Update Time",
+    "authors": [
+      "Bernhard Haeupler",
+      "Yaowei Long",
+      "Thatchaphol Saranurak"
+    ],
+    "year": 2024,
+    "venue": "FOCS 2024",
+    "ids": {
+      "arxiv": "2402.18541"
+    },
+    "links": {
+      "paper": "https://arxiv.org/abs/2402.18541"
+    },
+    "sources": [
+      "References in Chuzhoy–Parter"
+    ],
+    "review": "Bibliographic record; see linked paper"
+  }
+]

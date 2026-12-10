@@ -1,0 +1,13 @@
+{
+  "arxiv_queries": ["cat:cs.DS", "cat:cs.CC", "cat:cs.DM", "cat:cs.CG", "cat:math.CO", "cat:math.OC AND (abs:algorithm OR abs:complexity)", "cat:cs.LO AND (abs:proof OR abs:complexity)", "(cat:cs.AI OR cat:cs.LG) AND (abs:\"theorem proving\" OR abs:\"algorithm discovery\" OR abs:\"formal mathematics\")", "(cat:cs.DC OR cat:cs.IT) AND (abs:\"graph algorithm\" OR abs:\"lower bound\")"],
+  "literature_queries": ["dynamic graph algorithms", "minimum cost flow", "shortest paths", "graph spanners hopsets", "vertex sparsifiers", "spectral sparsification", "approximation algorithms", "fine grained complexity", "parameterized complexity", "matrix multiplication algorithms", "computational geometry", "streaming algorithms", "randomized algorithms", "online algorithms", "distributed graph algorithms", "communication complexity", "circuit complexity", "combinatorial optimization", "submodular optimization", "algorithmic game theory", "quantum algorithms", "proof complexity", "formal theorem proving Lean", "AI algorithm discovery", "derandomization", "data structures", "matching algorithms", "linear programming algorithms"],
+  "venues": ["SODA", "STOC", "FOCS", "ESA", "ICALP", "ITCS", "APPROX", "RANDOM", "SoCG", "PODS", "STACS", "MFCS", "CCC", "SPAA", "DISC", "PODC", "ISAAC", "WADS", "ALENEX", "LIPIcs", "NeurIPS", "ICLR", "ICML", "ITP", "CPP"],
+  "recent_days": 14,
+  "arxiv_pages_per_query": 3,
+  "arxiv_page_size": 100,
+  "literature_queries_per_run": 5,
+  "literature_page_size": 40,
+  "openalex_enabled": true,
+  "dblp_enabled": true,
+  "max_records": 30000
+}
