@@ -9,11 +9,15 @@ if args.preview_limit:
  curated=[p for p in data['papers'] if p['claims'] or 'Seed' in p['sources'] or 'Original catalogue' in p['sources']]
  chosen={p['id']:p for p in curated+data['papers'][:args.preview_limit]};data['papers']=list(chosen.values());data['edges']=[e for e in data['edges'] if e['from'] in chosen and e['to'] in chosen]
 cache=read(ROOT/'data/intelligence.json',{})
+metadata_cache=read(ROOT/'data/paper-metadata.json',{})
+review=read(ROOT/'data/reviewed-abstracts.json',{})
+import hashlib
+if metadata_cache.get('reviewHash')!=hashlib.sha256(json.dumps(review,sort_keys=True).encode()).hexdigest():metadata_cache={}
 # Process the catalogue in bounded chunks with visible progress.
 from collections import Counter
 counts=Counter(); metadata={}
 for start in range(0,len(data['papers']),500):
- part=attach({'papers':data['papers'][start:start+500]},cache);metadata=part['intelligence'];counts.update(metadata['counts'])
+ part=attach({'papers':data['papers'][start:start+500]},cache,metadata_cache,review);metadata=part['intelligence'];counts.update(metadata['counts'])
  if start%2500==0:print('Analysed',min(start+500,len(data['papers'])),flush=True)
 data['intelligence']={**metadata,'counts':dict(counts)}
 news=read(ROOT/'data/news.json',{'items':[],'feeds':[]}); starters=read(ROOT/'data/news-seed.json',{'items':[]}); news['items']=sorted({x['url']:x for x in starters['items']+news['items']}.values(),key=lambda x:x.get('date',''),reverse=True); news['items']=[x for x in news['items'] if news_relevant(x)];data['news']=news

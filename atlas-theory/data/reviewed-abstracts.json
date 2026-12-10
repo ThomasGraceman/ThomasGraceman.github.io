@@ -1,0 +1,742 @@
+{
+  "2611.01297": {
+    "abstractHash": "1005f9e1f818fed324c3ab271d9d4ddcf1e79dbc72b4e5c26d30ee830544a082",
+    "source": "https://arxiv.org/abs/2611.01297",
+    "claims": [
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Multiplicative distance oracle",
+        "metrics": [
+          "Stretch",
+          "Preprocessing",
+          "Space",
+          "Query time"
+        ],
+        "formulas": [
+          "\\frac65 k+O(1)",
+          "\\widetilde O(mn^{1/k})",
+          "\\widetilde O(mn^{1/k})",
+          "\\widetilde O(n^{1/k})"
+        ],
+        "ambiguous": false,
+        "model": {},
+        "source": "https://arxiv.org/abs/2611.01297",
+        "evidence": "Static approximate distance oracle. The abstract highlights the improvement for sparse graphs.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      },
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Unweighted distance oracle",
+        "metrics": [
+          "Approximation",
+          "Space",
+          "Query time"
+        ],
+        "formulas": [
+          "(\\frac65 k+O(1),O(k))",
+          "\\widetilde O(n^{1+1/k})",
+          "\\widetilde O(n^{1/k})"
+        ],
+        "ambiguous": false,
+        "model": {
+          "weights": [
+            "Unweighted"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2611.01297",
+        "evidence": "Separate multiplicative/additive guarantee for unweighted graphs.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      },
+      {
+        "kind": "Reviewed abstract",
+        "locator": "m-pairs shortest paths",
+        "metrics": [
+          "Approximation",
+          "Running time"
+        ],
+        "formulas": [
+          "\\frac65 k+O(1)",
+          "\\widetilde O(mn^{1/k})"
+        ],
+        "ambiguous": false,
+        "model": {},
+        "source": "https://arxiv.org/abs/2611.01297",
+        "evidence": "Approximation algorithm for m requested pairs.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      },
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Existing n-pairs algorithm, new analysis",
+        "metrics": [
+          "Approximation",
+          "Running time"
+        ],
+        "formulas": [
+          "(k,k-1)",
+          "\\widetilde O(mn^{1/k}+n^{1+2/k})"
+        ],
+        "ambiguous": false,
+        "model": {
+          "weights": [
+            "Unweighted"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2611.01297",
+        "evidence": "Reanalysis of an existing algorithm; leading multiplicative coefficient k is reported tight for that algorithm.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      }
+    ],
+    "techniques": [
+      "Mixed-Level Growth Lemma",
+      "Two-Level Growth Lemma",
+      "Long-Short Growth Lemma"
+    ],
+    "priorWork": [
+      {
+        "reference": "Chechik, Hoch and Lifshitz (SODA 2025)",
+        "relationship": "Improvement / question",
+        "evidence": "Abstract reports breaking the 2k-O(1) approximation barrier.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      },
+      {
+        "reference": "Dalirrooyfard et al. (FOCS 2022)",
+        "relationship": "Question",
+        "evidence": "Abstract claims an answer for sufficiently dense graphs up to an additive term.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      }
+    ],
+    "openQuestions": []
+  },
+  "2608.26037": {
+    "abstractHash": "83a48d41d768d027b6bfb93d9ea735581d772bff6a2af436e9c9d165f4a98779",
+    "source": "https://arxiv.org/abs/2608.26037",
+    "claims": [
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Partially dynamic maxflow / effective resistance",
+        "metrics": [
+          "Approximation",
+          "Update time",
+          "Query time"
+        ],
+        "formulas": [
+          "1\\pm\\varepsilon",
+          "\\widetilde O_\\varepsilon(n^2)",
+          "\\widetilde O_\\varepsilon(1)"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Incremental",
+            "Decremental"
+          ],
+          "direction": [
+            "Undirected"
+          ],
+          "weights": [
+            "Weighted"
+          ],
+          "randomness": [
+            "Randomized"
+          ],
+          "adversary": [
+            "Adaptive"
+          ],
+          "guarantee": [
+            "Total update",
+            "Worst-case query",
+            "High probability"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2608.26037",
+        "evidence": "Two alternative monotone update models; the total update bound is not a worst-case per-update bound.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      },
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Spectral stability epochs",
+        "metrics": [
+          "Epoch count",
+          "Approximation"
+        ],
+        "formulas": [
+          "\\widetilde O(n/\\varepsilon)",
+          "1\\pm O(\\varepsilon)"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Incremental",
+            "Decremental"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2608.26037",
+        "evidence": "Epoch count for an online monotone sequence of m updates.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      }
+    ],
+    "techniques": [
+      "Spectral stability epochs",
+      "Cumulative leverage scores",
+      "Static all-pairs oracles"
+    ],
+    "priorWork": [],
+    "openQuestions": []
+  },
+  "2601.09139": {
+    "abstractHash": "09425b1a847457a905c4ead8b743681e4095ec59881cc71c9d95101a0d08bef3",
+    "source": "https://arxiv.org/abs/2601.09139",
+    "claims": [
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Dynamic cut-structure decomposition",
+        "metrics": [
+          "Approximation",
+          "Update time"
+        ],
+        "formulas": [
+          "\\operatorname{polylog}(n)",
+          "O(n^\\varepsilon)"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Fully dynamic"
+          ],
+          "direction": [
+            "Undirected"
+          ],
+          "weights": [
+            "Capacitated"
+          ],
+          "guarantee": [
+            "Amortized"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2601.09139",
+        "evidence": "For every fixed epsilon in (0,1). Cut approximation and maintenance bound; the applications have separate tradeoffs not specified numerically in the abstract.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      }
+    ],
+    "techniques": [
+      "Dynamic hierarchical j-tree decomposition",
+      "Cut sparsifiers with vertex splits",
+      "Forest packing"
+    ],
+    "priorWork": [
+      {
+        "reference": "Madry (FOCS 2010)",
+        "relationship": "Adapted framework",
+        "evidence": "Hierarchical j-tree decomposition variant.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      },
+      {
+        "reference": "Abraham et al. (FOCS 2016)",
+        "relationship": "Technical method stated by authors",
+        "evidence": "White-boxed dynamic cut sparsifier and forest packing.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      }
+    ],
+    "openQuestions": []
+  },
+  "2610.38730": {
+    "abstractHash": "f9f33a4a9404b40ad885820c6b9381bf3e2755d1a8cd15d9f6de2e4c33039be0",
+    "source": "https://arxiv.org/abs/2610.38730",
+    "claims": [
+      {
+        "kind": "Reviewed abstract",
+        "locator": "All-pairs minimum cuts",
+        "metrics": [
+          "Approximation",
+          "Update time",
+          "Query time"
+        ],
+        "formulas": [
+          "1+\\varepsilon",
+          "n^{o(1)}",
+          "n^{o(1)}"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Fully dynamic"
+          ],
+          "direction": [
+            "Undirected"
+          ],
+          "restriction": [
+            "Planar"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2610.38730",
+        "evidence": "For 1/poly(log n) < epsilon < 1. Abstract does not specify whether the time bound is amortized or worst-case.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      }
+    ],
+    "techniques": [
+      "Planar pattern emulators",
+      "Dynamic approximate APSP"
+    ],
+    "priorWork": [
+      {
+        "reference": "Chang, Krauthgamer and Tan (STOC 2022)",
+        "relationship": "Adapted technique",
+        "evidence": "Planar emulator adaptation.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      },
+      {
+        "reference": "Chen and Tan (ICALP 2025)",
+        "relationship": "Technical context",
+        "evidence": "Pattern emulator definition.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      },
+      {
+        "reference": "Filtser et al. (FOCS 2024)",
+        "relationship": "Technical method stated by authors",
+        "evidence": "Fully dynamic approximate APSP combined with pattern emulators.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      }
+    ],
+    "openQuestions": []
+  },
+  "2602.15015": {
+    "abstractHash": "a35e4db6db73d836994e4e1dbd29114b5c1a533ab65b1a454f9dfb3f65743f79",
+    "source": "https://arxiv.org/abs/2602.15015",
+    "claims": [
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Polynomial-time decomposition",
+        "metrics": [
+          "Decomposition overhead",
+          "Fraction removed"
+        ],
+        "formulas": [
+          "\\log^{1+o(1)}n",
+          "\\phi\\log^{1+o(1)}n"
+        ],
+        "ambiguous": false,
+        "model": {},
+        "source": "https://arxiv.org/abs/2602.15015",
+        "evidence": "Remaining connected components are phi-flow-expanders. Prior flow-expander overhead is O(log^2 n); the lower bound Omega(log n) is for cut-expanders. Exact running time is not supplied in abstract.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      }
+    ],
+    "techniques": [
+      "Flow-expander decomposition"
+    ],
+    "priorWork": [],
+    "openQuestions": []
+  },
+  "2607.07190": {
+    "abstractHash": "0da90cf7717aab38bae2c1615757b94416c028da7dcd2d5851e3a2a96fae726f",
+    "source": "https://arxiv.org/abs/2607.07190",
+    "claims": [
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Near-exact hopset",
+        "metrics": [
+          "Approximation",
+          "Hopbound",
+          "Size"
+        ],
+        "formulas": [
+          "1+\\varepsilon",
+          "O(\\beta^2\\varepsilon^{-2}\\log(n/\\varepsilon))",
+          "O((S_A(n+m\\beta/\\varepsilon^2,\\varepsilon/294,\\beta)/\\varepsilon+n)\\log(n/\\varepsilon))"
+        ],
+        "ambiguous": false,
+        "model": {
+          "direction": [
+            "Undirected"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2607.07190",
+        "evidence": "Input emulator construction is for unweighted graphs; output hopset is for weighted graphs. Parameters 0<epsilon≤1 and beta≥1; size depends on m.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      }
+    ],
+    "techniques": [
+      "Black-box emulator-to-hopset reduction"
+    ],
+    "priorWork": [
+      {
+        "reference": "Elkin and Neiman (2020)",
+        "relationship": "Open question addressed",
+        "evidence": "Asked for a general reduction between near-additive emulators and near-exact hopsets.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      },
+      {
+        "reference": "Kogan and Parter (FOCS 2022)",
+        "relationship": "Reverse direction",
+        "evidence": "Prior reduction from hopsets to emulators and spanners.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      }
+    ],
+    "openQuestions": [
+      "Find a reduction with hopset size independent of m."
+    ]
+  },
+  "2611.04635": {
+    "abstractHash": "08aaadc748d9d2c0d9f18f99ea1844d0639401b186c7e9717870bf261ca2d187",
+    "source": "https://arxiv.org/abs/2611.04635",
+    "claims": [
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Weighted APASP variant 1",
+        "metrics": [
+          "Approximation",
+          "Update time"
+        ],
+        "formulas": [
+          "(1+\\varepsilon,2W_2)",
+          "\\widetilde O(n^{3/2+o(1)}m^{1/2})"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Decremental"
+          ],
+          "direction": [
+            "Undirected"
+          ],
+          "weights": [
+            "Weighted"
+          ],
+          "guarantee": [
+            "Total update"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2611.04635",
+        "evidence": "W_i is the i-th heaviest edge on a shortest path, as defined in the abstract.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      },
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Weighted APASP variant 2",
+        "metrics": [
+          "Approximation",
+          "Update time"
+        ],
+        "formulas": [
+          "(1+\\varepsilon,2W_1+2W_2)",
+          "\\widetilde O(n^{7/3})"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Decremental"
+          ],
+          "direction": [
+            "Undirected"
+          ],
+          "weights": [
+            "Weighted"
+          ],
+          "guarantee": [
+            "Total update"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2611.04635",
+        "evidence": "Second approximation regime.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      },
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Weighted APASP variant 3",
+        "metrics": [
+          "Approximation",
+          "Update time"
+        ],
+        "formulas": [
+          "(1+\\varepsilon,2(k-1)W_1)",
+          "\\widetilde O(n^{2-1/k+o(1)}m^{1/k})"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Decremental"
+          ],
+          "direction": [
+            "Undirected"
+          ],
+          "weights": [
+            "Weighted"
+          ],
+          "guarantee": [
+            "Total update"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2611.04635",
+        "evidence": "Third regime.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      },
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Weighted APASP variant 4",
+        "metrics": [
+          "Approximation",
+          "Update time"
+        ],
+        "formulas": [
+          "(1+\\varepsilon,2(k-1)W_1)",
+          "\\widetilde O(n^{2+2/(3k-2)+o(1)})"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Decremental"
+          ],
+          "direction": [
+            "Undirected"
+          ],
+          "weights": [
+            "Weighted"
+          ],
+          "guarantee": [
+            "Total update"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2611.04635",
+        "evidence": "Fourth regime.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      },
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Unweighted APASP variant 1",
+        "metrics": [
+          "Approximation",
+          "Update time"
+        ],
+        "formulas": [
+          "(1+\\varepsilon,2)",
+          "\\widetilde O(n^{7/3})"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Decremental"
+          ],
+          "direction": [
+            "Undirected"
+          ],
+          "weights": [
+            "Unweighted"
+          ],
+          "guarantee": [
+            "Total update"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2611.04635",
+        "evidence": "Unweighted variant.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      },
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Unweighted APASP variant 2",
+        "metrics": [
+          "Approximation",
+          "Update time"
+        ],
+        "formulas": [
+          "(1+\\varepsilon,2(k-1))",
+          "\\widetilde O(n^{2+1/(3k-4)+o(1)})"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Decremental"
+          ],
+          "direction": [
+            "Undirected"
+          ],
+          "weights": [
+            "Unweighted"
+          ],
+          "guarantee": [
+            "Total update"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2611.04635",
+        "evidence": "Separate parameterized unweighted variant.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      }
+    ],
+    "techniques": [
+      "Hierarchy-induced edge sets"
+    ],
+    "priorWork": [
+      {
+        "reference": "Baswana and Kavitha (FOCS 2006 / SICOMP 2010)",
+        "relationship": "Adapted technique",
+        "evidence": "Hierarchy-induced edge sets extended to decremental graphs.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      },
+      {
+        "reference": "Cohen and Zwick (SODA 1997 / JALG 2001)",
+        "relationship": "Static comparison",
+        "evidence": "First bound matches a single static computation up to subpolynomial factors.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      },
+      {
+        "reference": "Dory et al. (ICALP 2024)",
+        "relationship": "Historical comparison",
+        "evidence": "Earlier multiplicative approximation compared in abstract.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      }
+    ],
+    "openQuestions": []
+  },
+  "2610.18328": {
+    "abstractHash": "9b5c369856d1c379c81197ec235a00f762cdb48a2197328013be738744724bf7",
+    "source": "https://arxiv.org/abs/2610.18328",
+    "claims": [
+      {
+        "kind": "Reviewed abstract",
+        "locator": "grid_wide benchmark",
+        "metrics": [
+          "Empirical scaling",
+          "Comparator empirical scaling"
+        ],
+        "formulas": [
+          "m^{1.04}",
+          "m^{1.48}"
+        ],
+        "ambiguous": false,
+        "model": {
+          "guarantee": [
+            "Empirical only"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2610.18328",
+        "evidence": "Measured scaling on one benchmark family, compared to LEMON. These are not theoretical running-time guarantees.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      }
+    ],
+    "techniques": [
+      "Combinatorial interior point method",
+      "Practical data structures",
+      "Empirical decision rules"
+    ],
+    "priorWork": [
+      {
+        "reference": "Chen et al. (arXiv:2203.00671)",
+        "relationship": "Implemented framework",
+        "evidence": "Earlier almost-linear theoretical IPM bound; not a new theorem of this implementation paper.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      }
+    ],
+    "openQuestions": []
+  },
+  "2512.09218": {
+    "abstractHash": "5f54a4adfc1c5fa411ad81b96e3636068c8763c2def19052312e1f9e3ead0bb2",
+    "source": "https://arxiv.org/abs/2512.09218",
+    "claims": [
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Sequential colouring",
+        "metrics": [
+          "Update time"
+        ],
+        "formulas": [
+          "O(1)"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Fully dynamic"
+          ],
+          "randomness": [
+            "Randomized"
+          ],
+          "machine": [
+            "Sequential"
+          ],
+          "guarantee": [
+            "Expected",
+            "Worst-case per update"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2512.09218",
+        "evidence": "Expected time per individual update, not amortized.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      },
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Parallel colouring",
+        "metrics": [
+          "Work / depth",
+          "Work / depth"
+        ],
+        "formulas": [
+          "O(1)",
+          "\\operatorname{poly}(\\log n)"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Fully dynamic"
+          ],
+          "randomness": [
+            "Randomized"
+          ],
+          "guarantee": [
+            "Expected work per update",
+            "High probability depth"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2512.09218",
+        "evidence": "Batch work per update and depth are distinct measures.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      },
+      {
+        "kind": "Reviewed abstract",
+        "locator": "Distributed colouring",
+        "metrics": [
+          "Rounds",
+          "Message complexity",
+          "Computation per update"
+        ],
+        "formulas": [
+          "\\widetilde O(\\log n)",
+          "O(1)",
+          "O(1)"
+        ],
+        "ambiguous": false,
+        "model": {
+          "updates": [
+            "Fully dynamic"
+          ],
+          "randomness": [
+            "Randomized"
+          ],
+          "guarantee": [
+            "High probability recovery rounds",
+            "Expected message complexity and computation"
+          ]
+        },
+        "source": "https://arxiv.org/abs/2512.09218",
+        "evidence": "Colouring can temporarily be partial; recovery guarantee has conditions noted in the abstract.",
+        "status": "Author-reported in abstract; manually mapped; full theorem and proof not independently checked"
+      }
+    ],
+    "techniques": [
+      "Unified randomized dynamic colouring framework",
+      "Batch update processing"
+    ],
+    "priorWork": [
+      {
+        "reference": "Henzinger and Peng (TALG 2022)",
+        "relationship": "Historical comparison",
+        "evidence": "Earlier constant expected amortized update time.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      },
+      {
+        "reference": "Bhattacharya et al. (TALG 2022)",
+        "relationship": "Historical comparison",
+        "evidence": "Earlier constant amortized time with high probability.",
+        "status": "Explicit abstract reference; not verified proof dependency"
+      }
+    ],
+    "openQuestions": []
+  }
+}

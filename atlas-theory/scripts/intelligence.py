@@ -145,10 +145,13 @@ def lean_classification(p,a):
  else:kind='Unknown';reason='No specific Lean evidence identified.'
  return {'kind':kind,'reason':reason,'source':p.get('links',{}).get('paper',''),'repos':repos[:8],'directFiles':direct,'verified':False,'evidence':snippet(next((v for v in sentences(text) if LEAN_CONTEXT.search(v) or AI_ALGO.search(v)),''),260)}
 
-def attach(data,cache):
+def attach(data,cache,metadata=None,review=None):
+ from metadata import fingerprint as metadata_fingerprint, materialise
+ metadata=metadata or {};review=review or {}
+ cached=metadata.get("papers",{})
  rows=cache.get('papers',{});counts={'papers':len(data['papers']),'abstractCandidates':0,'fulltextParsed':0,'fulltextCandidates':0,'proofReferences':0,'highRelevance':0,'leanRepositories':0}
  for p in data['papers']:
-  a=abstract_analysis(p);old=rows.get(p['id'],{})
+  saved=cached.get(p['id'],{});a=dict(saved['analysis']) if saved.get('fingerprint')==metadata_fingerprint(p) and 'analysis' in saved else materialise(p,review);old=rows.get(p['id'],{})
   if old.get('fingerprint')==fingerprint(p):
    a['fulltext']=old.get('fulltext','Not attempted');a['fulltextClaims']=old.get('claims',[]);a['dependencies']=old.get('dependencies',[]);a['nodes']=old.get('nodes',[]);a['leanEvidence']=old.get('leanEvidence',[]);a['source']=old.get('source','');a['checked']=old.get('checked','')
   counts['abstractCandidates']+=bool(a['claims']);counts['fulltextParsed']+=a['fulltext']=='HTML parsed';counts['fulltextCandidates']+=len(a.get('fulltextClaims',[]));counts['proofReferences']+=len(a['dependencies']);counts['highRelevance']+=a['score']>=6;counts['leanRepositories']+=any(x.get('paths') for x in a['leanEvidence']);a['formalisation']=lean_classification(p,a);p['analysis']=a
