@@ -1,41 +1,22 @@
-# Theory Atlas v4 — Research Intelligence
+# Theory Atlas v5.1 — discovery map, research news and significant results
 
-This version upgrades the uploaded Theory Atlas repository while keeping its curated papers, theorem models, proof evidence, and dynamic-spanner history. Static website and Python harvesters; no paid AI API or web server required. The supplied snapshot contains 43 papers and 16 indexed relationships. Newly retrieved citations are bibliographic relationships, not automatically verified proof dependencies.
+## Upgrade the existing academic site
+Extract the upgrade ZIP into the **root** of your existing `ThomasGraceman.github.io` clone (the directory containing `.github` and `atlas-theory`). Merge folders and replace the included files. Do not replace your repository with a new one. The ZIP deliberately excludes `archive.json`, `status.json`, `news.json`, curated seeds and problems, and generated site output. Your collected papers and personal website are preserved. Review the Git diff, commit and push to `master`.
 
-## Upgrade your existing GitHub repository
+The root `.github/workflows/atlas.yml` is the only Theory Atlas workflow GitHub runs. Use **Settings → Pages → Source → GitHub Actions**. The workflow builds the existing academic Jekyll site, normalizes ownership and write permissions of generated `_site` files on the runner, then places the generated Atlas at `/atlas-theory/` before deploying. It backs up data as an artifact and stages only archive/status/news JSON, not ignored `public/`. If branch protection blocks bot pushes, adjust appropriate repository permissions or restore the archive from the artifact. The workflow assumes the project remains inside `atlas-theory/`.
 
-For ThomasGraceman/ThomasGraceman.github.io, default branch `master`:
-1. Clone the existing repository using GitHub Desktop. Copy the files in the **upgrade-only ZIP** into the clone, preserving their paths. It does not contain `data/archive.json` or `data/status.json`, so existing collected records and search progress are not overwritten. If you have other custom changes, review the Git diff before committing.
-2. Commit and push to `master`. The live workflow is `.github/workflows/atlas.yml` at the repository root (it runs inside `atlas-theory/`). Nested copies under `atlas-theory/.github` are not executed by GitHub. The full ZIP is intended for a fresh repository only, or an explicit replacement after backing up data.
-3. Keep GitHub Pages on the existing Jekyll branch deploy. The workflow writes the built atlas into `atlas-theory/index.html` so it stays at https://thomasgraceman.github.io/atlas-theory/ without replacing the rest of the site. Actions must be allowed to write repository contents; branch protection must allow the archive commit.
-4. Actions → Update and publish Theory Atlas → Run workflow → `extensive`, query blank, pages blank, days blank. Start it manually; no automatic expensive scan on every push. The initial push only builds. Scheduled runs use `weekly`.
-5. The schedule runs `weekly` every Monday at 08:17 Europe/Berlin time. Edit the cron and timezone in `.github/workflows/atlas.yml` to choose another time. GitHub may delay scheduled runs, and inactive public repos may have schedules disabled. `17 8 * * 1` is Monday at 08:17; `30 19 * * 5` is Friday at 19:30.
+## Collection and news
+Actions → Update and publish Theory Atlas → Run workflow. `extensive` (blank query, 20 pages, 365 days) attempts broad collection; `weekly` searches the recent overlapping window and all configured topics. `literature` is targeted; `backfill` covers historical arXiv windows; `daily` is the original rotating refresh. `news-only` refreshes RSS/Atom headlines without collecting papers; `build-only` publishes existing data. A normal push builds only. Every Monday at 08:17 Europe/Berlin time the weekly workflow attempts literature and news refresh. API rates, page caps, time budget and archive cap limit coverage. The OpenAlex API key is optional but recommended: repository secret `OPENALEX_API_KEY`. Never publish secrets.
 
-## Collection modes
+News sources are Quanta computer science, Computational Complexity, Google DeepMind and OpenAI RSS/Atom; lab announcements are filtered by research keywords. The UI labels source type and publication date, links to originals, reports failures, retains existing headlines on errors and includes three source-checked starter headlines. No live feed run has been performed here. News reports are not peer-reviewed theorem evidence. The collector stores only titles/links/date/source, not full articles. Feed list is in `scripts/news.py`.
 
-| Mode | Scope |
-| --- | --- |
-| extensive | All 9 arXiv groups for the previous 365 days (default 5 pages/group); all 28 topic queries in DBLP and OpenAlex (3 pages/source/topic); 25 DBLP venue queries for current and previous years (2 pages/year/venue). Repeat to continue bibliographic pagination; arXiv recent searches restart. |
-| weekly | All 9 arXiv groups for the previous 14 days; all 28 topics, OpenAlex filtered by publication date, DBLP searched with publication-year keywords, plus all 25 venue targets. New overlapping searches begin at page zero. |
-| literature | Targeted DBLP and OpenAlex search; blank query rotates configured topics. |
-| backfill | 30-day arXiv historical windows starting at `start_year`; repeat to advance. For a custom query use arXiv syntax, e.g. `cat:cs.DS AND abs:spanner`. |
-| daily | Original rotating refresh. |
-| build-only | Publish without network collection. |
+## Visual discovery
+Default page is the original canvas-first Research constellation: collections and search above the full-width network, a reading queue and evidence desk below. Amber ringed nodes indicate seeds, violet nodes indicate related papers. The Inspect selected button jumps to the evidence desk. Create browser-local named collections, add/remove up to 30 seeds, discover related papers by shared title terms, topic labels, references and indexed edges. Earlier work means indexed outgoing bibliographic citations; later work means indexed incoming citations. These two modes do not fabricate connections when the index is sparse. Similarity links are dashed, not technical dependencies. Search catalogue can add independent seeds. Switch between force-style network and year/citation timeline, zoom, pan, drag nodes, hover to highlight neighbours, double-click to add a seed, inspect claims/models, open the full theorem/history view, export SVG and collections. Citation counts are used when known; unknown counts use minimum size. Collision offsets in timeline are visual, not quantitative data. The existing advanced graph and theorem workspace remain available; live citation lookup is in the theorem workspace and depends on Semantic Scholar availability.
 
-A 35-minute cooperative harvest budget bounds the workflow; in-progress network requests may run past it. Partial/error queries are recorded in the collection coverage report. Page caps, API budgets, source gaps, and index delays prevent claims of completeness. The 30,000 archive cap is configurable. The archive is persisted to Git before the website is built. No live harvest was run in the sandbox. The `start_year` option applies only to backfill, and extensive mode is not a full historical scan.
+Significant results has four modes: source-checked statements (not audited proofs), citation influence (count divided by publication age in calendar years), novelty leads (author-reported bounds or keyword/formula candidates), and recent papers. Source and model evidence is visible. No automatic mathematical verification or SOTA assertion is made. Curated data is inherited from v4, not newly validated. The preview contains only the uploaded snapshot of 43 records, 16 indexed edges and starter news; it is not the live archive.
 
-For extensive OpenAlex searches obtain a free key at https://openalex.org/settings/api and add it as GitHub Actions repository secret `OPENALEX_API_KEY`. Keep it out of the public repository. Usage is subject to the provider's free allowance; no paid key is required. DBLP is a bibliography, not a proof database. Source-linked claims and theorem histories require curation.
+## Local validation
+From `atlas-theory`: `python -m unittest discover -s tests -v`, `node --check src/app.js`, `node --check src/discovery-map.js`, `python scripts/build.py`. Open `public/index.html` in your browser. Ten Python tests passed; browser smoke tests covered map, timeline, filtering, inspector, news and result views using the generated HTML. Live API calls and full GitHub/Jekyll deployment remain untested.
 
-## Interactive graph
-
-Knowledge graph: live force physics (pause/play), drag a node to pin it, hover to highlight adjacent papers, zoom, pan, switch force/timeline/cluster layouts, select direction and 1–4 hops for the focus neighbourhood, filter by year/topic/edge type, prioritise newest/oldest/connected nodes, double-click to focus, fullscreen, export SVG, and trace the shortest source-linked path between two visible papers. The path is not a mathematical proof. The theorem workspace also has zoom/pan/fit controls, live citation lookup, and a chronological result column. The graph remains bounded to at most 100 displayed papers for performance; expand the graph by focusing or changing filters.
-
-## Local checks
-
-```sh
-python -m unittest discover -s tests -v
-node --check src/app.js
-python scripts/build.py
-```
-
-Open `public/index.html` in a browser. The standalone preview works without a backend, but live external search requires network access. Seven Python tests passed (including mocked weekly collection); five graph reachability/path assertions and JavaScript syntax check passed. Full browser interaction testing was blocked by the sandbox browser policy/timeouts. Live APIs and GitHub deployment are untested here.
+## Design and source attribution
+Theory Atlas uses independently authored layouts, CSS, SVG network graphics and interaction code. General citation-network exploration concepts are not presented as proprietary to Theory Atlas. No third-party product branding, screenshots, or design assets are included in this workspace. The project is independent and not affiliated with ResearchRabbit. Source news headlines and bibliographic metadata are attributed and linked; full news articles are not copied. The public feed and metadata providers retain their own terms and applicable rights. Review those terms and any pre-existing project dependencies before redistribution. This is not a legal clearance or an assertion of ownership of source data.

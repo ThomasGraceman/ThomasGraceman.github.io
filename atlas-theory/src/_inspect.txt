@@ -1,2 +1,0 @@
-idx 57037
-case'graphreset':gf={topic:'',kind:'all',layout:'force',limit:45,focus:'',labels:true,q:'',neighbors:false,year:0};render();break;case'zoom':scene?.zoom(+v);break;case'fit':scene?.fit();break;case'labels':gf.labels=!gf.labels;scene?.labels();break;ca
