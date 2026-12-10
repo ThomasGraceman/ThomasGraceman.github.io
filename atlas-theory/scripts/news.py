@@ -14,6 +14,9 @@ FEEDS = {
  'OpenAI': ('https://openai.com/news/rss.xml', 'Lab announcement'),
 }
 RELEVANT = re.compile(r'algorithm|mathemat|theorem|proof|complexity|graph|optimiza|optimisa|formaliz|formalis|lean\b|reasoning|scientific discovery|alph[a-z]+|combinator|computer science|matrix|computational|conjecture',re.I)
+LAB_RELEVANT = re.compile(r'algorithm|mathemat|theorem|proof|complexity theory|formaliz|formalis|\blean\b|scientific discovery|alphaproof|alphaevolve|alphatensor|combinator|quantum|conjecture|reasoning benchmark',re.I)
+def news_relevant(item):
+ return item.get('kind')!='Lab announcement' or bool(LAB_RELEVANT.search(item.get('title','')))
 def txt(el, name):
  for ch in el:
   if ch.tag.rsplit('}',1)[-1] == name:return ''.join(ch.itertext()).strip()
@@ -33,7 +36,7 @@ def parse(data,source,kind):
   for ch in e:
    if ch.tag.rsplit('}',1)[-1]=='link' and ch.get('rel','alternate')=='alternate' and ch.get('href'):url=ch.get('href');break
   if not title or urllib.parse.urlsplit(url).scheme not in ('http','https'):continue
-  if kind=='Lab announcement' and not RELEVANT.search(title+' '+txt(e,'description')[:1200]+' '+txt(e,'summary')[:1200]):continue
+  if kind=='Lab announcement' and not news_relevant({'kind':kind,'title':title}):continue
   out.append(dict(title=title[:300],url=url,source=source,kind=kind,date=date(txt(e,'published') or txt(e,'pubDate') or txt(e,'updated')),origin='RSS/Atom'))
  return out
 

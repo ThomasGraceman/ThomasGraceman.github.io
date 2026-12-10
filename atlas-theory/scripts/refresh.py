@@ -51,7 +51,23 @@ def parse_dblp(raw):
   au=x.get('authors',{}).get('author',[]);au=au if isinstance(au,list) else [au];authors=[v.get('text','') if isinstance(v,dict) else v for v in au]
   out.append(make(id='dblp:'+key,title=title,authors=authors,year=int(x['year']) if str(x.get('year','')).isdigit() else 0,venue=x.get('venue',''),ids=ids,links={'paper':ee or url,'dblp':url},sources=['DBLP']))
  return out,int(hits.get('@total',0))
-def dblp_page(q,page):return parse_dblp(jget('https://dblp.org/search/publ/api',{'q':q,'format':'json','h':CFG['literature_page_size'],'f':page*CFG['literature_page_size'],'c':0}))
+def dblp_page(q,page):
+ params={'q':q,'format':'json','h':CFG['literature_page_size'],'f':page*CFG['literature_page_size'],'c':0}
+ url='https://dblp.org/search/publ/api'
+ try:return parse_dblp(jget(url,params,{'Accept':'application/json'}))
+ except (json.JSONDecodeError,UnicodeDecodeError):
+  # Official XML format is a second representation, not a fabricated result.
+  params['format']='xml'
+  try:root=ET.fromstring(get(url,params,{'Accept':'application/xml'}))
+  except (ET.ParseError,UnicodeDecodeError):raise RuntimeError('DBLP returned neither valid JSON nor XML') from None
+  hits=root.find('hits');out=[]
+  if hits is None:raise RuntimeError('DBLP XML missing hits')
+  for hit in hits.findall('hit'):
+   info=hit.find('info')
+   if info is None:continue
+   x={c.tag:clean(''.join(c.itertext())) for c in info if c.tag!='authors'}
+   x['authors']={'author':[clean(''.join(a.itertext())) for a in info.findall('authors/author')]};out.append({'info':x})
+  return parse_dblp({'result':{'hits':{'@total':hits.get('total','0'),'hit':out}}})
 def oa_abstract(ix):
  if not ix:return ''
  words={i:w for w,positions in ix.items() for i in positions if isinstance(i,int) and 0<=i<20000};return ' '.join(words[i] for i in sorted(words))
@@ -75,13 +91,15 @@ def oa_page(q,page,since=None):
  result=jget('https://api.openalex.org/works',params,headers)
  return [p for x in result.get('results',[]) if (p:=parse_openalex(x))],int(result.get('meta',{}).get('count',0))
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--mode',choices=['daily','backfill','literature','extensive','weekly'],default='daily');ap.add_argument('--days',type=int,default=None);ap.add_argument('--query',default='');ap.add_argument('--pages',type=int,default=None);ap.add_argument('--start-year',type=int,default=2015);ap.add_argument('--budget-minutes',type=int,default=35);args=ap.parse_args();deadline=time.monotonic()+max(1,args.budget_minutes)*60;
+ ap=argparse.ArgumentParser();ap.add_argument('--mode',choices=['daily','backfill','literature','extensive','weekly','recover'],default='daily');ap.add_argument('--days',type=int,default=None);ap.add_argument('--query',default='');ap.add_argument('--pages',type=int,default=None);ap.add_argument('--start-year',type=int,default=2015);ap.add_argument('--budget-minutes',type=int,default=35);args=ap.parse_args();deadline=time.monotonic()+max(1,args.budget_minutes)*60;
  if args.pages is not None and not 1<=args.pages<=20:ap.error('pages must be 1..20')
  if args.days is not None and not 1<=args.days<=365:ap.error('days must be 1..365')
  if not 1991<=args.start_year<=dt.date.today().year:ap.error('start-year out of range')
- archive=read(ROOT/'data/archive.json',[]);status=read(ROOT/'data/status.json',{'runs':[]});state=status.setdefault('cursors',{});run={'at':now(),'mode':args.mode,'queries':[],'before':len(archive)};new=[];today=dt.datetime.now(dt.timezone.utc).date();
+ archive=read(ROOT/'data/archive.json',[]);status=read(ROOT/'data/status.json',{'runs':[]});state=status.setdefault('cursors',{});run={'at':now(),'mode':args.mode,'queries':[],'before':len(archive)};new=[];blocked=set();today=dt.datetime.now(dt.timezone.utc).date();
  def process(source,q,fn,first,pages,key,reset=False):
   entry={'source':source,'query':q,'firstPage':first,'pages':0,'records':0,'status':'ok'};run['queries'].append(entry);nextpage=first
+  if source in blocked:
+   entry['status']='deferred (source unavailable)';return entry
   for page in range(first,first+pages):
    if time.monotonic()>=deadline:
     entry['status']='partial (time budget)';break
@@ -89,11 +107,36 @@ def main():
     rows,total=fn(page);new.extend(rows);entry['pages']+=1;entry['records']+=len(rows);entry['reportedTotal']=total;nextpage=page+1
     if not rows or nextpage*(CFG['arxiv_page_size'] if source=='arXiv' else CFG['literature_page_size'])>=total:entry['status']='complete';nextpage=0;break
    except Exception as e:
-    entry['status']='error';entry['error']=str(e)[:180] if isinstance(e,RuntimeError) else type(e).__name__;break
+    entry['status']='error';entry['error']=str(e)[:180] if isinstance(e,RuntimeError) else type(e).__name__
+    if any(x in entry['error'].lower() for x in ('429','rate limit','neither valid','http 403','http 401','connection failed')):blocked.add(source)
+    break
   if entry['status']=='ok':entry['status']='partial (page cap)'
   if key:state[key]=nextpage if not reset else 0
   print(source,q,entry['status'],entry['records'],flush=True)
   return entry
+ # Resume incomplete arXiv windows from saved search reports. Split large ranges into
+ # 30-day tasks; maintain pagination within each stable date range.
+ if 'arxiv_recovery' not in state:
+  queue=[];seen=set()
+  for oldrun in status.get('runs',[]):
+   for e in oldrun.get('queries',[]):
+    if e.get('source')!='arXiv' or not e.get('status','').startswith('partial') or not e.get('from') or not e.get('to'):continue
+    try:a=dt.date.fromisoformat(e['from']);b=dt.date.fromisoformat(e['to'])
+    except ValueError:continue
+    while a<=b:
+     end=min(a+dt.timedelta(days=29),b);k=(e['query'],str(a),str(end))
+     if k not in seen:seen.add(k);queue.append({'query':k[0],'from':k[1],'to':k[2],'page':0})
+     a=end+dt.timedelta(days=1)
+  state['arxiv_recovery']=queue
+ if args.mode=='recover':
+  queue=state['arxiv_recovery'];remaining=[]
+  for task in queue:
+   if time.monotonic()>=deadline or 'arXiv' in blocked:remaining.append(task);continue
+   q=task['query'];a=dt.date.fromisoformat(task['from']);b=dt.date.fromisoformat(task['to']);key='recovery:'+q+':'+str(a)+':'+str(b)
+   e=process('arXiv',q,lambda p:arxiv_page(q,a,b,p),task['page'],args.pages or 5,key);e.update({'from':str(a),'to':str(b)})
+   if e['status']!='complete':task['page']=state.get(key,task['page']);remaining.append(task)
+   state.pop(key,None)
+  state['arxiv_recovery']=remaining;run['recoveryRemaining']=len(remaining)
  if args.mode in ('daily','weekly','backfill','extensive'):
   queries=[args.query] if args.query else CFG['arxiv_queries'];start=today-dt.timedelta(days=args.days or (365 if args.mode=='extensive' else CFG['recent_days']));end=today
   if args.mode=='backfill':
@@ -107,6 +150,12 @@ def main():
     continue
    e=process('arXiv',q,lambda p:arxiv_page(q,start,end,p),state.get(key,0),args.pages or (5 if args.mode=='extensive' else CFG['arxiv_pages_per_query']),key);e.update({'from':str(start),'to':str(end)});complete &= e['status']=='complete'
    if key and e['status']=='complete':state[key]=-1
+   if args.mode in ('extensive','weekly') and e['status'].startswith('partial'):
+    a=start;queue=state['arxiv_recovery'];existing={(t['query'],t['from'],t['to']) for t in queue}
+    while a<=end:
+     b=min(a+dt.timedelta(days=29),end);k=(q,str(a),str(b))
+     if k not in existing:queue.append({'query':q,'from':str(a),'to':str(b),'page':0});existing.add(k)
+     a=b+dt.timedelta(days=1)
   if args.mode=='backfill' and queries and complete:
    state[backfill_key]=str(end+dt.timedelta(days=1))
    for q in queries:state.pop(f'arxiv:{start}:{end}:{q}',None)
