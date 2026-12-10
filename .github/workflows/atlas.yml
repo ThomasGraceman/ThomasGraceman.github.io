@@ -1,48 +1,49 @@
 name: Update and publish Theory Atlas
+
 on:
   push:
     branches: [master]
-    paths:
-      - 'atlas-theory/**'
-      - '.github/workflows/atlas.yml'
   schedule:
     - cron: '17 8 * * 1'
       timezone: Europe/Berlin
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Initial deep scan, weekly refresh, targeted search or historical backfill'
+        description: 'Collection mode (news-only fetches feeds; build-only publishes)'
         type: choice
-        options: [extensive, weekly, literature, backfill, daily, build-only]
+        options: [extensive, weekly, literature, backfill, daily, news-only, build-only]
         default: extensive
       query:
-        description: 'Optional custom query (arXiv syntax in backfill mode; keywords in literature mode)'
+        description: 'Optional topic (arXiv syntax for backfill)'
         type: string
         default: ''
       pages:
-        description: 'Optional pages per query (1–20; default configured)'
+        description: 'Pages per query (1-20; blank uses defaults)'
         type: string
         default: ''
       days:
-        description: 'Recent arXiv window (extensive: 365, weekly: 14 days)'
+        description: 'Recent arXiv window (extensive: 365, weekly: 14)'
         type: string
         default: ''
       start_year:
-        description: 'Initial historical backfill year (first backfill only)'
+        description: 'Initial historical backfill year'
         type: string
         default: '2015'
+
 permissions:
-  contents: write
+  contents: read
+
 concurrency:
   group: theory-atlas-pages
   cancel-in-progress: false
-defaults:
-  run:
-    working-directory: atlas-theory
+
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      contents: write
+      pages: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,9 +52,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate ingestion and catalogue
+        working-directory: atlas-theory
         run: python -m unittest discover -s tests -v
       - name: Harvest literature
-        if: github.event_name != 'push' && inputs.mode != 'build-only'
+        if: github.event_name != 'push' && inputs.mode != 'build-only' && inputs.mode != 'news-only'
+        working-directory: atlas-theory
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           MODE: ${{ inputs.mode || 'weekly' }}
@@ -67,15 +70,83 @@ jobs:
           if [[ -n "$PAGES" ]]; then args+=(--pages "$PAGES"); fi
           if [[ -n "$DAYS" ]]; then args+=(--days "$DAYS"); fi
           python scripts/refresh.py "${args[@]}"
-      - name: Build static site
-        run: python scripts/build.py
-      - name: Persist archive and site
-        if: github.event_name != 'push'
+      - name: Report source errors and partial searches
+        if: github.event_name != 'push' && inputs.mode != 'build-only' && inputs.mode != 'news-only'
+        working-directory: atlas-theory
+        run: |
+          python - <<'PYREPORT'
+          import json
+          from pathlib import Path
+          run = json.loads(Path('data/status.json').read_text())['runs'][0]
+          print('Archive:', run.get('before'), '->', run.get('after'))
+          for q in run.get('queries', []):
+              if q.get('status') != 'complete':
+                  print(q.get('source'), q.get('query'), q.get('status'),
+                        q.get('records'), q.get('error', ''))
+          PYREPORT
+      - name: Fetch research news
+        if: github.event_name != 'push' && inputs.mode != 'build-only'
+        working-directory: atlas-theory
+        run: python scripts/news.py
+      - name: Back up collected data before committing
+        if: github.event_name != 'push' && inputs.mode != 'build-only'
+        uses: actions/upload-artifact@v4
+        with:
+          name: theory-atlas-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            atlas-theory/data/archive.json
+            atlas-theory/data/status.json
+            atlas-theory/data/news.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Persist archive (do not stage ignored build output)
+        if: github.event_name != 'push' && inputs.mode != 'build-only'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/archive.json data/status.json catalog.json index.html public
+          git add -- atlas-theory/data/archive.json atlas-theory/data/status.json atlas-theory/data/news.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Update research catalogue'
+            git commit -m 'Update Theory Atlas research archive'
             git push origin HEAD:master
           fi
+      - name: Build Theory Atlas
+        working-directory: atlas-theory
+        run: python scripts/build.py
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Build existing academic website with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Add fresh Theory Atlas to academic website
+        run: |
+          test -f _site/index.html
+          test -f atlas-theory/public/index.html
+          # Jekyll runs in a container and may create root-owned output.
+          sudo chown -R "$(id -u):$(id -g)" _site
+          chmod -R u+rwX _site
+          rm -rf _site/atlas-theory
+          mkdir -p _site/atlas-theory
+          cp atlas-theory/public/index.html atlas-theory/public/catalog.json _site/atlas-theory/
+          test -s _site/atlas-theory/index.html
+          test -s _site/atlas-theory/catalog.json
+      - name: Upload complete website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy academic website and Theory Atlas
+        id: deployment
+        uses: actions/deploy-pages@v4      - name: Deploy academic website and Theory Atlas
+        id: deployment
+        uses: actions/deploy-pages@v4
