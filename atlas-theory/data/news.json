@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "title": "Updates Needed on the Demaine-Gasarch-Hajiaghayi book",
+      "url": "https://blog.computationalcomplexity.org/2026/12/updates-needed-on-demaine-gasarch.html",
+      "source": "Computational Complexity",
+      "kind": "Research commentary",
+      "date": "2026-12-14T03:15:47+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
       "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
       "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
       "source": "Google DeepMind",
@@ -398,6 +406,14 @@
       "source": "OpenAI",
       "kind": "Lab announcement",
       "date": "2026-09-09T11:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
+      "title": "How GPT-5.6 Sol helps run quantum computing experiments",
+      "url": "https://openai.com/index/codex-quantum-computing-experiments",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2026-09-08T17:00:00+00:00",
       "origin": "RSS/Atom"
     },
     {
@@ -857,6 +873,14 @@
       "origin": "RSS/Atom"
     },
     {
+      "title": "Answering quantum physics questions with OpenAI o1",
+      "url": "https://openai.com/index/o1-quantum-physics",
+      "source": "OpenAI",
+      "kind": "Lab announcement",
+      "date": "2024-09-12T00:00:00+00:00",
+      "origin": "RSS/Atom"
+    },
+    {
       "title": "Using GPT-4o reasoning to transform cancer care",
       "url": "https://openai.com/index/color-health",
       "source": "OpenAI",
@@ -1128,16 +1152,16 @@
     },
     {
       "source": "Google DeepMind",
-      "state": "ok",
-      "count": 11,
+      "state": "error",
+      "error": "not well-formed (invalid token): line 1, column 0",
       "url": "https://deepmind.google/blog/rss.xml"
     },
     {
       "source": "OpenAI",
       "state": "ok",
-      "count": 98,
+      "count": 17,
       "url": "https://openai.com/news/rss.xml"
     }
   ],
-  "lastAttempt": "2026-12-10T17:30:33+00:00"
+  "lastAttempt": "2026-12-15T03:39:13+00:00"
 }
