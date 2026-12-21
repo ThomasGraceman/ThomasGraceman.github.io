@@ -4,7 +4,7 @@ date: 2026-12-19
 permalink: /posts/cut-matching-game/
 header:
   teaser: "teaser-cut-matching.svg"
-description: "Study notes on the cut-matching game of Khandekar, Rao, and Vazirani, and how it builds expander flows and a combinatorial approximation algorithm for the sparsest cut problem."
+description: "Temporary placeholder (to be written). The current AI-generated text is not reviewed or verified."
 tags:
   - sparsest cut
   - expander flows
@@ -14,6 +14,8 @@ tags:
 ---
 
 # Cut-matching game
+
+> **Temporary / to be written.** The current text on this page is AI-generated placeholder content and has not been reviewed or verified.
 
 In these notes I want to go over the cut-matching game of Khandekar, Rao, and Vazirani, and see how it is used to build expander flows and to approximate the sparsest cut problem.
 
